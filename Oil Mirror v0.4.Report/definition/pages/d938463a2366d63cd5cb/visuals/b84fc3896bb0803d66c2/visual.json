@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "b84fc3896bb0803d66c2",
   "position": {
-    "x": 361.55447785003139,
+    "x": 361.5544778500314,
     "y": 447.59634254597705,
     "z": 2000,
-    "height": 60.342857142857142,
+    "height": 60.34285714285714,
     "width": 258.74285714285713,
     "tabOrder": 2000
   },
@@ -151,7 +151,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'15d22445787450997be3'"
+                  "Value": "'bcd609a09c5cd9408503'"
                 }
               }
             }
