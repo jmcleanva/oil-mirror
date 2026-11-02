@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 238.34639038875449
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 774.957345776367,
+            "y": 1091.6174213351242
+          },
+          "nodeIndex": "Fact Crude Imports",
+          "nodeLineageTag": "524c6f43-bf7c-4f73-8579-3315f684a0eb",
+          "size": {
+            "height": 263.55903743700128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 409.96719016253951,
+            "y": 976.73398287401449
+          },
+          "nodeIndex": "Dim Crude Grade",
+          "nodeLineageTag": "a4605e67-3ce6-4431-bb68-5f51b5a2bdeb",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 462.29443818717186,
+            "y": 1417.1129815389395
+          },
+          "nodeIndex": "Dim PADD",
+          "nodeLineageTag": "ca065d17-e650-4998-97b8-433311f515d5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1375.4894150052139,
+            "y": 958.59832451481236
+          },
+          "nodeIndex": "Dim Foreign Geography",
+          "nodeLineageTag": "a49de1d8-d1bb-412d-8d8c-1b615795d858",
+          "size": {
+            "height": 181.79329879859438,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1076.1606474657785,
+            "y": 1059.5754210133216
+          },
+          "nodeIndex": "Fact Crude Exports",
+          "nodeLineageTag": "eea962b1-41d2-4e04-8004-969eeb5ea9f0",
+          "size": {
+            "height": 287.55903743700128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 900.45885297001,
+            "y": 1426.1074829194913
+          },
+          "nodeIndex": "Dim Date",
+          "nodeLineageTag": "8591334c-0a33-4114-ab76-3612af005dfb",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 855.362885180557,
+            "y": 863.9228574870973
+          },
+          "nodeIndex": "_CALCS",
+          "nodeLineageTag": "8694ad76-7d31-4442-9d7d-8d3d9ed6b566",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823205,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,589 @@
+expression stg_CrudeImports =
+		let
+		    PageSize = 5000,
+		    StartDate = "2016-01",
+		    EndDate = "2026-06",
+		
+		    GetPage = (Offset as number) as record =>
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/crude-oil-imports/data/",
+		                    Query = [
+		                        frequency = "monthly",
+		                        #"data[0]" = "quantity",
+		                        #"facets[originType][]" = "CTY",
+		                        #"facets[destinationType][]" = "PP",
+		                        start = StartDate,
+		                        end = EndDate,
+		                        offset = Text.From(Offset),
+		                        length = Text.From(PageSize)
+		                    ],
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		
+		    FirstResponse = GetPage(0),
+		    TotalRows = Number.From(FirstResponse[response][total]),
+		
+		    Offsets =
+		        List.Numbers(
+		            0,
+		            Number.RoundUp(TotalRows / PageSize),
+		            PageSize
+		        ),
+		
+		    Pages =
+		        List.Transform(
+		            Offsets,
+		            each GetPage(_)[response][data]
+		        ),
+		
+		    CombinedData =
+		        List.Combine(Pages),
+		
+		    Fields = {
+		        "period",
+		        "originId",
+		        "originName",
+		        "originType",
+		        "originTypeName",
+		        "destinationId",
+		        "destinationName",
+		        "destinationType",
+		        "destinationTypeName",
+		        "gradeId",
+		        "gradeName",
+		        "quantity",
+		        "quantity-units"
+		    },
+		
+		    #"Converted to Table" =
+		        Table.FromRecords(
+		            CombinedData,
+		            Fields,
+		            MissingField.UseNull
+		        ),
+		    #"Sorted Rows" = Table.Sort(#"Converted to Table",{{"period", Order.Descending}}),
+		        #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Converted to Table",
+		            {
+		                {"period", type text},
+		                {"originId", type text},
+		                {"originName", type text},
+		                {"originType", type text},
+		                {"originTypeName", type text},
+		                {"destinationId", type text},
+		                {"destinationName", type text},
+		                {"destinationType", type text},
+		                {"destinationTypeName", type text},
+		                {"gradeId", type text},
+		                {"gradeName", type text},
+		                {"quantity", Int64.Type},
+		                {"quantity-units", type text}
+		            }
+		        )
+		in
+		    #"Changed Type"
+	lineageTag: 2babce19-fea4-4727-9500-de34e83f22cc
+	queryGroup: '01 - Staging'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression stg_CrudeExports =
+		let
+		    PageSize = 5000,
+		    StartDate = "2016-01",
+		    EndDate = "2026-06",
+		
+		    GetPage = (Offset as number) as record =>
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/petroleum/move/expcp/data/",
+		                    Query = [
+		                        frequency = "monthly",
+		                        #"data[0]" = "value",
+		                        #"facets[product][]" = "EPC0",
+		                        start = StartDate,
+		                        end = EndDate,
+		                        offset = Text.From(Offset),
+		                        length = Text.From(PageSize)
+		                    ],
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		
+		    FirstResponse = GetPage(0),
+		    TotalRows = Number.From(FirstResponse[response][total]),
+		
+		    Offsets =
+		        List.Numbers(
+		            0,
+		            Number.RoundUp(TotalRows / PageSize),
+		            PageSize
+		        ),
+		
+		    Pages =
+		        List.Transform(
+		            Offsets,
+		            each GetPage(_)[response][data]
+		        ),
+		
+		    CombinedData =
+		        List.Combine(Pages),
+		
+		    Fields = {
+		        "period",
+		        "duoarea",
+		        "area-name",
+		        "product",
+		        "product-name",
+		        "process",
+		        "process-name",
+		        "series",
+		        "series-description",
+		        "value",
+		        "units"
+		    },
+		
+		    #"Converted to Table" =
+		        Table.FromRecords(
+		            CombinedData,
+		            Fields,
+		            MissingField.UseNull
+		        ),
+		
+		    #"Kept MBBL Only" =
+		        Table.SelectRows(
+		            #"Converted to Table",
+		            each [units] = "MBBL"
+		        ),
+		
+		    #"Removed PADD Totals" =
+		        Table.SelectRows(
+		            #"Kept MBBL Only",
+		            each not Text.EndsWith([duoarea], "-Z00")
+		        ),
+		
+		    #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Removed PADD Totals",
+		            {
+		                {"period", type text},
+		                {"duoarea", type text},
+		                {"area-name", type text},
+		                {"product", type text},
+		                {"product-name", type text},
+		                {"process", type text},
+		                {"process-name", type text},
+		                {"series", type text},
+		                {"series-description", type text},
+		                {"value", Int64.Type},
+		                {"units", type text}
+		            }
+		        )
+		in
+		    #"Changed Type"
+	lineageTag: 0ee2f2fb-4435-4065-8655-51ae2cf8a854
+	queryGroup: '01 - Staging'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'QA - Import Grain Duplicates' =
+		let
+		    Source = stg_CrudeImports,
+		    #"Grouped Rows" = Table.Group(Source, {"period", "originId", "destinationId", "gradeId"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Grouped Rows", each [Count] > 1)
+		in
+		    #"Filtered Rows"
+	lineageTag: 865c58f1-4f71-4b2f-9940-79b5b3258b9d
+	queryGroup: '02 - QA'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'QA - Exports Grain Duplicates' =
+		let
+		    Source = stg_CrudeExports,
+		    #"Grouped Rows" = Table.Group(Source, {"period", "duoarea"}, {{"Count", each Table.RowCount(_), Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Grouped Rows", each [Count] > 1)
+		in
+		    #"Filtered Rows"
+	lineageTag: 1776d470-e5a9-4e0d-9c4a-07bbcba9302d
+	queryGroup: '02 - QA'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'META - Export Duoarea' =
+		let
+		    Source =
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/petroleum/move/expcp/facet/duoarea/",
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		    response = Source[response],
+		    facets = response[facets],
+		    #"Converted to Table" = Table.FromList(facets, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to Table", "Column1", {"id", "name"}, {"id", "name"})
+		in
+		    #"Expanded Column1"
+	lineageTag: b0594a65-f530-4f88-b207-0530baab7fb7
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'META - Import Origin' =
+		let
+		    Source =
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/crude-oil-imports/facet/originId/",
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		    response = Source[response],
+		    facets = response[facets],
+		    #"Converted to Table" = Table.FromList(facets, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    #"Expanded Column1" = Table.ExpandRecordColumn(#"Converted to Table", "Column1", {"id", "name"}, {"id", "name"})
+		in
+		    #"Expanded Column1"
+	lineageTag: ae95bd38-60a1-4610-a78e-2e5178ac60a9
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Country - Imports TEMP' =
+		let
+		    Source = stg_CrudeImports,
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"originId", "originName"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"originId", "Import Country Key"}, {"originName", "Country"}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Country"}, #"MAP - Country ISO3", {"Country"}, "MAP - Country ISO3", JoinKind.LeftOuter),
+		    #"Expanded MAP - Country ISO3" = Table.ExpandTableColumn(#"Merged Queries", "MAP - Country ISO3", {"ISO3"}, {"ISO3"})
+		in
+		    #"Expanded MAP - Country ISO3"
+	lineageTag: c3be0e63-31c0-4074-9983-f41d2bf4f5bf
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Country - Exports TEMP' =
+		let
+		    Source = stg_CrudeExports,
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"duoarea", "area-name"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Other Columns", "Export Country Code", each Text.AfterDelimiter([duoarea], "-")),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"duoarea"}),
+		    #"Removed Duplicates" = Table.Distinct(#"Removed Columns"),
+		    #"Added Custom1" = Table.AddColumn(#"Removed Duplicates", "ISO3", each if [#"area-name"] <> "NA" then [#"area-name"] else null),
+		    #"Merged Queries" = Table.NestedJoin(#"Added Custom1", {"Export Country Code"}, #"MAP - Export Country Exceptions", {"Export Country Code"}, "MAP - Export Country Exceptions", JoinKind.LeftOuter),
+		    #"Expanded MAP - Export Country Exceptions" = Table.ExpandTableColumn(#"Merged Queries", "MAP - Export Country Exceptions", {"Country", "ISO3"}, {"Country", "ISO3.1"}),
+		    #"Added Custom2" = Table.AddColumn(#"Expanded MAP - Export Country Exceptions", "Country ISO3", each if [ISO3] <> null then [ISO3] else [ISO3.1]),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom2",{"ISO3", "ISO3.1"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Columns1", each true)
+		in
+		    #"Filtered Rows"
+	lineageTag: 434ec77a-1ea3-4f64-b885-beb73cd8b016
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'MAP - Country ISO3' =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TVTBcpswEP0Vxud0JtMeehaYIYyNsAG7ddIc1kEDakByhJTU/vpqteo0Rz+vdt97+5anp1WmnbLmurpblW39bfV897Ri0yCMBA+tHxkhZhDKSoUYa4qApQZucvJA2lBRBgp6rMgYj8AsjNYKoaohSE96PofeWb0NUP7ioNfGI3l2CEgxQphUPFDjwl0jcDgFoDTwhoSbffi5cR8grQc2P7oAbOX5ivXblOor8Ue+aA9U+c8AcPlPIS9oxs5PmBHYRfItuF4mzACxbRlx64xUsoc+AdUnnT7DgH27rg7/HpS0ok82Ug29npFxSrqPQombExO2OuY0galBB4AVdTTHI1/842WEhSxakwFwDi4WLI2FViT9L3d///V7+a6lEVhcHkmbNh+A++R185kUSknyWRqwYgl7zMk9uMHruFjACRv2SDKdkksQ3h2I7U4Yh/bkTdyJbzND4F90FVnmRQ6AkWijxGyEHntkpKMbRZLC6I1GAulD+0k2xukG73KagpiaQpYP1wtuNi9ok1zYUZjJm48d+Jb6Nm4hss2BWjK3WANTwFjEfGhUCA1R24MFDN2eUWaOUlgfAdwPJzn5m9eofUympHBSiSCVU+RK1WslaGi55vEgnBIyHESMkHZ2TFrXh8FtS2RLC1M4t46Sl4pJ3lBzuiXv10LNYF7x/PiGGl1AYou83dETMGd/M8HEhiKR6km+BzppvKvKL+dKDKtTtOUm/EP5O/Bhj3lcCkg0FPcUD66eQ0Vd8djJGenzQb0a8uskZoFFp7yKB3RxkHDx8d+sHS/i9+QcH7OtZ/v8Fw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Country = _t, ISO3 = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Country", type text}, {"ISO3", type text}}),
+		    #"Removed Top Rows" = Table.Skip(#"Changed Type",1)
+		in
+		    #"Removed Top Rows"
+	lineageTag: 70711f34-3dcc-4a2d-9ec3-8c4fedf0578b
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'MAP - Export Country Exceptions' =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8vN1UtJR8k0sKsnMyywsTQVxQgKVYnWAUp7+QJ5TUWZJZnGGgmdeSmZinoJ/ciqQDEktAgrnF1UCFXj6h0CUhzoDec6lRYmHlyfmg5ih4UqxsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Export Country Code" = _t, Country = _t, ISO3 = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Export Country Code", type text}, {"Country", type text}, {"ISO3", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 97c66dd4-6641-407e-9964-ca0cccb9ecb1
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Country - Exports APPEND TEMP' =
+		let
+		    Source = #"Dim Country - Exports TEMP",
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"Country ISO3"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"Country ISO3", "ISO3"}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"ISO3"}, #"Dim Country - Imports TEMP", {"ISO3"}, "Dim Country", JoinKind.LeftAnti),
+		    #"Removed Columns" = Table.RemoveColumns(#"Merged Queries",{"Dim Country"}),
+		    #"Merged Queries1" = Table.NestedJoin(#"Removed Columns", {"ISO3"}, #"Dim Country - Export Names TEMP", {"ISO3"}, "Dim Country - Export Names TEMP", JoinKind.LeftOuter),
+		    #"Expanded Dim Country - Export Names TEMP" = Table.ExpandTableColumn(#"Merged Queries1", "Dim Country - Export Names TEMP", {"Country"}, {"Country"}),
+		    #"Merged Queries2" = Table.NestedJoin(#"Expanded Dim Country - Export Names TEMP", {"ISO3"}, #"MAP - Export Country Exceptions", {"ISO3"}, "MAP - Export Country Exceptions", JoinKind.LeftOuter),
+		    #"Expanded MAP - Export Country Exceptions" = Table.ExpandTableColumn(#"Merged Queries2", "MAP - Export Country Exceptions", {"Country"}, {"Country.1"}),
+		    #"Added Custom" = Table.AddColumn(#"Expanded MAP - Export Country Exceptions", "Final Country", each if [Country] <> null then [Country] else [Country.1]),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom",{"Country", "Country.1"}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns1",{{"Final Country", "Country"}})
+		in
+		    #"Renamed Columns1"
+	lineageTag: 38481c76-fd5e-4ae3-b600-05eef111a44a
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Dim Country - Export Names TEMP' =
+		let
+		    Source = stg_CrudeExports,
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"area-name", "series-description"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each [#"area-name"] <> "NA"),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "Country", each Text.BetweenDelimiters(
+		    [#"series-description"],
+		    "Exports to ",
+		    " of Crude Oil"
+		)),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Added Custom",{"Country", "area-name"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns1",{{"area-name", "ISO3"}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns")
+		in
+		    #"Removed Duplicates"
+	lineageTag: d523ed26-fd28-4354-8878-bae644b6cfe6
+	queryGroup: '03 - Helpers & Mapping'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'TEST - Latest Import Month' =
+		let
+		    PageSize = 5000,
+		    StartDate = "2016-01",
+		
+		    GetPage = (Offset as number) as record =>
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/crude-oil-imports/data/",
+		                    Query = [
+		                        frequency = "monthly",
+		                        #"data[0]" = "quantity",
+		                        #"facets[originType][]" = "CTY",
+		                        #"facets[destinationType][]" = "PP",
+		                        start = StartDate,
+		                        offset = Text.From(Offset),
+		                        length = Text.From(PageSize)
+		                    ],
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		
+		    FirstResponse = GetPage(0),
+		    TotalRows = Number.From(FirstResponse[response][total]),
+		
+		    Offsets =
+		        List.Numbers(
+		            0,
+		            Number.RoundUp(TotalRows / PageSize),
+		            PageSize
+		        ),
+		
+		    Pages =
+		        List.Transform(
+		            Offsets,
+		            each GetPage(_)[response][data]
+		        ),
+		
+		    CombinedData =
+		        List.Combine(Pages),
+		
+		    Fields = {
+		        "period",
+		        "originId",
+		        "originName",
+		        "originType",
+		        "originTypeName",
+		        "destinationId",
+		        "destinationName",
+		        "destinationType",
+		        "destinationTypeName",
+		        "gradeId",
+		        "gradeName",
+		        "quantity",
+		        "quantity-units"
+		    },
+		
+		    #"Converted to Table" =
+		        Table.FromRecords(
+		            CombinedData,
+		            Fields,
+		            MissingField.UseNull
+		        ),
+		    #"Sorted Rows" = Table.Sort(#"Converted to Table",{{"period", Order.Descending}}),
+		        #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Converted to Table",
+		            {
+		                {"period", type text},
+		                {"originId", type text},
+		                {"originName", type text},
+		                {"originType", type text},
+		                {"originTypeName", type text},
+		                {"destinationId", type text},
+		                {"destinationName", type text},
+		                {"destinationType", type text},
+		                {"destinationTypeName", type text},
+		                {"gradeId", type text},
+		                {"gradeName", type text},
+		                {"quantity", Int64.Type},
+		                {"quantity-units", type text}
+		            }
+		        )
+		in
+		    #"Changed Type"
+	lineageTag: 1dc2978a-3e37-44e3-81fd-17e724d21596
+	queryGroup: '00 - TEST / Temporary'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'TEST - Latest Export Month' =
+		let
+		    PageSize = 5000,
+		    StartDate = "2016-01",
+		
+		    GetPage = (Offset as number) as record =>
+		        Json.Document(
+		            Web.Contents(
+		                "https://api.eia.gov",
+		                [
+		                    RelativePath = "v2/petroleum/move/expcp/data/",
+		                    Query = [
+		                        frequency = "monthly",
+		                        #"data[0]" = "value",
+		                        #"facets[product][]" = "EPC0",
+		                        start = StartDate,
+		                        offset = Text.From(Offset),
+		                        length = Text.From(PageSize)
+		                    ],
+		                    ApiKeyName = "api_key"
+		                ]
+		            )
+		        ),
+		
+		    FirstResponse = GetPage(0),
+		    TotalRows = Number.From(FirstResponse[response][total]),
+		
+		    Offsets =
+		        List.Numbers(
+		            0,
+		            Number.RoundUp(TotalRows / PageSize),
+		            PageSize
+		        ),
+		
+		    Pages =
+		        List.Transform(
+		            Offsets,
+		            each GetPage(_)[response][data]
+		        ),
+		
+		    CombinedData =
+		        List.Combine(Pages),
+		
+		    Fields = {
+		        "period",
+		        "duoarea",
+		        "area-name",
+		        "product",
+		        "product-name",
+		        "process",
+		        "process-name",
+		        "series",
+		        "series-description",
+		        "value",
+		        "units"
+		    },
+		
+		    #"Converted to Table" =
+		        Table.FromRecords(
+		            CombinedData,
+		            Fields,
+		            MissingField.UseNull
+		        ),
+		
+		    #"Kept MBBL Only" =
+		        Table.SelectRows(
+		            #"Converted to Table",
+		            each [units] = "MBBL"
+		        ),
+		
+		    #"Removed PADD Totals" =
+		        Table.SelectRows(
+		            #"Kept MBBL Only",
+		            each not Text.EndsWith([duoarea], "-Z00")
+		        ),
+		
+		    #"Changed Type" =
+		        Table.TransformColumnTypes(
+		            #"Removed PADD Totals",
+		            {
+		                {"period", type text},
+		                {"duoarea", type text},
+		                {"area-name", type text},
+		                {"product", type text},
+		                {"product-name", type text},
+		                {"process", type text},
+		                {"process-name", type text},
+		                {"series", type text},
+		                {"series-description", type text},
+		                {"value", Int64.Type},
+		                {"units", type text}
+		            }
+		        ),
+		    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"period", Order.Descending}})
+		
+		in
+		    #"Sorted Rows"
+	lineageTag: 872eadd6-aae3-491e-8f5c-551c553ea71d
+	queryGroup: '00 - TEST / Temporary'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,64 @@
+table 'Dim Foreign Geography'
+	lineageTag: a49de1d8-d1bb-412d-8d8c-1b615795d858
+
+	column 'Import Country Key'
+		dataType: string
+		isHidden
+		lineageTag: 95b72fbe-95d3-471a-883a-15a6744adad2
+		summarizeBy: none
+		sourceColumn: Import Country Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: 7132396c-cc9e-43a3-b3ad-0b2796bc4330
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Foreign Geography Key'
+		dataType: string
+		isHidden
+		lineageTag: 65fc3a50-6a98-47ac-a7d8-8c974d4b94ef
+		summarizeBy: none
+		sourceColumn: Foreign Geography Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Foreign Geography'
+		dataType: string
+		lineageTag: c5f09c67-1654-48ba-8440-ea821f61754c
+		summarizeBy: none
+		sourceColumn: Foreign Geography
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Foreign Geography' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    Source = #"Dim Country - Imports TEMP",
+				    #"Appended Query" = Table.Combine({Source, #"Dim Country - Exports APPEND TEMP"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Appended Query",{{"Country", type text}, {"ISO3", type text}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Foreign Geography", each if [Country] = "Korea" then "South Korea"
+				else if [Country] = "Turkiye" then "Türkiye"
+				else [Country]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Foreign Geography", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"ISO3", "Foreign Geography Key"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

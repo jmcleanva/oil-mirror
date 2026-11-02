@@ -1,0 +1,126 @@
+table _CALCS
+	lineageTag: 8694ad76-7d31-4442-9d7d-8d3d9ed6b566
+
+	measure 'Total Export Volume MBBL' =
+			
+			SUM('Fact Crude Exports'[Export Volume MBBL])
+		formatString: #,0
+		displayFolder: Volume Measures
+		lineageTag: 80937c72-ec19-4c2a-95a8-e965318e93af
+
+	measure 'Total Import Volume MBBL' =
+			
+			SUM('Fact Crude Imports'[Import Volume MBBL])
+		formatString: #,0
+		displayFolder: Volume Measures
+		lineageTag: 32b4e47d-9ad6-43d9-97d3-45000207fee9
+
+	measure 'Canada Import Share' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Import Volume MBBL],
+			        'Dim Foreign Geography'[Foreign Geography] = "Canada"
+			    ),
+			    [Total Import Volume MBBL]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume Measures
+		lineageTag: 0c024931-9350-49d9-976d-3f122360bcbe
+
+	measure 'Top 5 Import Geography Share' =
+			
+			VAR Top5ImportVolume =
+			    SUMX(
+			        TOPN(
+			            5,
+			            ALL('Dim Foreign Geography'[Foreign Geography]),
+			            [Total Import Volume MBBL],
+			            DESC
+			        ),
+			        [Total Import Volume MBBL]
+			    )
+			RETURN
+			    DIVIDE(
+			        Top5ImportVolume,
+			        [Total Import Volume MBBL]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume Measures
+		lineageTag: 2b0c1dda-03db-400d-8a5e-a3af827f16aa
+
+	measure 'Top 5 Export Geography Share' =
+			
+			VAR Top5ExportVolume =
+			    SUMX(
+			        TOPN(
+			            5,
+			            ALL('Dim Foreign Geography'[Foreign Geography]),
+			            [Total Export Volume MBBL],
+			            DESC
+			        ),
+			        [Total Export Volume MBBL]
+			    )
+			RETURN
+			    DIVIDE(
+			        Top5ExportVolume,
+			        [Total Export Volume MBBL]
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume Measures
+		lineageTag: faaa71a7-38d6-4f0d-8745-de395c33026e
+
+	measure 'PADD 3 Export Share' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Export Volume MBBL],
+			        'Dim PADD'[PADD] = "PADD3 (Gulf Coast)"
+			    ),
+			    [Total Export Volume MBBL]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Volume Measures
+		lineageTag: 2a759149-c9d1-4866-9671-d3ba2d125df3
+
+	measure 'Export Volume Mar 2026' =
+			
+			CALCULATE(
+			    [Total Export Volume MBBL],
+			    REMOVEFILTERS('Dim Date'),
+			    'Dim Date'[Month] = "2026-03"
+			)
+		formatString: #,0
+		displayFolder: Volume Measures
+		lineageTag: 89da26c7-f5ca-4f9e-9ca5-091bf85e5c3e
+
+	measure 'Export Volume May 2026' =
+			
+			CALCULATE(
+			    [Total Export Volume MBBL],
+			    REMOVEFILTERS('Dim Date'),
+			    'Dim Date'[Month] = "2026-05"
+			)
+		formatString: #,0
+		displayFolder: Volume Measures
+		lineageTag: 743001e5-895e-4d1e-a1d1-b0035db96b5c
+
+	measure 'Export Change Mar-May 2026' =
+			
+			[Export Volume May 2026] - [Export Volume Mar 2026]
+		formatString: #,0
+		displayFolder: Volume Measures
+		lineageTag: 0051095e-26a1-4ae1-b7d3-b0aeb199ce88
+
+	partition _CALCS = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

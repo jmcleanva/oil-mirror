@@ -1,0 +1,88 @@
+table 'Fact Crude Imports'
+	lineageTag: 524c6f43-bf7c-4f73-8579-3315f684a0eb
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: ef88c441-b19d-40c9-83ce-7fe4db5d49ba
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Country Key'
+		dataType: string
+		isHidden
+		lineageTag: 30c0f862-1a80-4c1f-a469-c7415863899d
+		summarizeBy: none
+		sourceColumn: Import Country Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PADD Key'
+		dataType: string
+		isHidden
+		lineageTag: fa206442-73d6-4381-864d-82a508b9fbaa
+		summarizeBy: none
+		sourceColumn: PADD Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Crude Grade Key'
+		dataType: string
+		isHidden
+		lineageTag: 1a20e55e-4a42-4d3e-955b-2acd78f15954
+		summarizeBy: none
+		sourceColumn: Crude Grade Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Import Volume MBBL'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c4d1b48-01de-4848-8b3d-4940eb3913e0
+		summarizeBy: sum
+		sourceColumn: Import Volume MBBL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Foreign Geography Key'
+		dataType: string
+		isHidden
+		lineageTag: 37ba9b94-7e81-4224-b7fa-257c949b161b
+		summarizeBy: none
+		sourceColumn: Foreign Geography Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Crude Imports' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    Source = stg_CrudeImports,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"period", "originId", "destinationId", "gradeId", "quantity"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"period", "Month"}, {"originId", "Import Country Key"}, {"destinationId", "PADD Key"}, {"gradeId", "Crude Grade Key"}, {"quantity", "Import Volume MBBL"}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Import Country Key"}, #"Dim Country - Imports TEMP", {"Import Country Key"}, "Dim Country - Imports TEMP", JoinKind.LeftOuter),
+				    #"Expanded Dim Country - Imports TEMP" = Table.ExpandTableColumn(#"Merged Queries", "Dim Country - Imports TEMP", {"ISO3"}, {"ISO3"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Dim Country - Imports TEMP",{{"ISO3", "Foreign Geography Key"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

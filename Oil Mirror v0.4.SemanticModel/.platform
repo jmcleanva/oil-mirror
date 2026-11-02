@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Oil Mirror v0.4"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bf95e630-8460-455c-9962-7519419f186d"
+  }
+}

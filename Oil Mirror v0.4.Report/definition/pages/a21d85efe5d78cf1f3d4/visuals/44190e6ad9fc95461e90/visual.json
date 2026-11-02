@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "44190e6ad9fc95461e90",
+  "position": {
+    "x": 332.95276439715292,
+    "y": 144.11388309727514,
+    "z": 0,
+    "height": 241.84628657703644,
+    "width": 687.43978718815151,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Crude Grade"
+                    }
+                  },
+                  "Property": "Crude Grade"
+                }
+              },
+              "queryRef": "Dim Crude Grade.Crude Grade",
+              "nativeQueryRef": "Crude Grade"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_CALCS"
+                    }
+                  },
+                  "Property": "Total Import Volume MBBL"
+                }
+              },
+              "queryRef": "Fact Crude Imports.Total Import Volume MBBL",
+              "nativeQueryRef": "Total Import Volume MBBL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

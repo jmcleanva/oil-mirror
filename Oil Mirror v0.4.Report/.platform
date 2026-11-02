@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Oil Mirror v0.4"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ee1c4a01-4c65-4d5c-b04e-45ae944f1c09"
+  }
+}

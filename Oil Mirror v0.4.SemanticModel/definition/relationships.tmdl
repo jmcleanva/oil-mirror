@@ -1,0 +1,28 @@
+relationship AutoDetected_7099ddf2-5d26-4130-ae54-8886732c5e25
+	fromColumn: 'Fact Crude Imports'.'Crude Grade Key'
+	toColumn: 'Dim Crude Grade'.'Crude Grade Key'
+
+relationship AutoDetected_452a1b1b-a8a4-4a95-bbe0-6a3ed3541d33
+	fromColumn: 'Fact Crude Imports'.'PADD Key'
+	toColumn: 'Dim PADD'.'PADD Key'
+
+relationship AutoDetected_8d77e428-ec38-444f-952f-e9d0d8864f2f
+	fromColumn: 'Fact Crude Exports'.'PADD Key'
+	toColumn: 'Dim PADD'.'PADD Key'
+
+relationship AutoDetected_432351c4-d136-481d-b9ff-61d1e72b7297
+	fromColumn: 'Fact Crude Exports'.'Foreign Geography Key'
+	toColumn: 'Dim Foreign Geography'.'Foreign Geography Key'
+
+relationship AutoDetected_94ea85ee-d4a9-46ac-9ee4-4e1474791df9
+	fromColumn: 'Fact Crude Imports'.Month
+	toColumn: 'Dim Date'.Month
+
+relationship AutoDetected_1ce9fbc1-8359-4b5c-b6c4-856495c06c59
+	fromColumn: 'Fact Crude Exports'.Month
+	toColumn: 'Dim Date'.Month
+
+relationship AutoDetected_8d9ebd80-b43c-433a-99a1-66c50765d032
+	fromColumn: 'Fact Crude Imports'.'Foreign Geography Key'
+	toColumn: 'Dim Foreign Geography'.'Foreign Geography Key'
+
