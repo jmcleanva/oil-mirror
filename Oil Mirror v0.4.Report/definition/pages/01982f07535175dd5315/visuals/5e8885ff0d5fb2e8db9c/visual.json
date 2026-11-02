@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "5e8885ff0d5fb2e8db9c",
   "position": {
-    "x": 304.53879941434849,
+    "x": 304.5387994143485,
     "y": 170.54172767203514,
     "z": 1000,
     "height": 447.90629575402636,
-    "width": 752.44509516837479,
+    "width": 752.4450951683748,
     "tabOrder": 1000
   },
   "visual": {
@@ -66,6 +66,28 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'U.S. crude oil imports and exports by month (thousand barrels)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }
