@@ -43,6 +43,8 @@ def main():
     fields={};measure_names=[]
     for p in (MODEL/'tables').glob('*.tmdl'):
         text=p.read_text(encoding='utf-8-sig')
+        check(not re.search(r'^\t\tdescription:', text, re.M),
+              f'Unsupported TMDL description property in {p.name}; use /// immediately above the declaration')
         fields[p.stem]=set(m.strip("'") for m in re.findall(r'^\s*(?:measure|column) (.+?)(?:\s*=.*)?$',text,re.M))
         measure_names.extend(re.findall(r"^\tmeasure '([^']+)' =",text,re.M))
     check(len(measure_names)==len(set(measure_names)),'Duplicate measure names')
