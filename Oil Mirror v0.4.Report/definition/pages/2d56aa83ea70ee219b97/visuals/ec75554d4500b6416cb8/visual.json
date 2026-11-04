@@ -3,7 +3,7 @@
   "name": "ec75554d4500b6416cb8",
   "position": {
     "x": 32,
-    "y": 852,
+    "y": 890,
     "width": 1216,
     "height": 44,
     "z": 21000,
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PADD = one of five broad U.S. petroleum reporting districts. Import geography is port of entry, not the refinery that ultimately processes the crude.",
+                    "value": "PADD = a broad U.S. petroleum reporting district. Entry district does not identify the final refinery.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "EIA public data • Jan 2016–Jun 2026 extraction window • Million barrels = source MBBL ÷ 1,000. Filters are local to each page.",
+                    "value": "EIA public data • Jan 2016–Jun 2026 window • Volumes: million barrels = source MBBL ÷ 1,000. Totals sum selected months.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

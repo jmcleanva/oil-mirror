@@ -3,9 +3,9 @@
   "name": "68cf06b5945e2a5ab843",
   "position": {
     "x": 850,
-    "y": 64,
+    "y": 62,
     "width": 398,
-    "height": 30,
+    "height": 40,
     "z": 3000,
     "tabOrder": 3000
   },
@@ -185,7 +185,32 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selected months'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#526577'"
+                    }
+                  }
                 }
               }
             }

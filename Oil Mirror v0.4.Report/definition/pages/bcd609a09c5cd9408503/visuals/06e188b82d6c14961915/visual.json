@@ -3,9 +3,9 @@
   "name": "06e188b82d6c14961915",
   "position": {
     "x": 32,
-    "y": 66,
+    "y": 62,
     "width": 800,
-    "height": 28,
+    "height": 40,
     "z": 2000,
     "tabOrder": 2000
   },
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Inspect the selected trade volumes by foreign geography, U.S. district and month.",
+                    "value": "Explore selected crude trade volumes by geography, district and month.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

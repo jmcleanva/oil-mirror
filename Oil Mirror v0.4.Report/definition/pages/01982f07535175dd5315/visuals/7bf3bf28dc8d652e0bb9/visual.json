@@ -3,7 +3,7 @@
   "name": "7bf3bf28dc8d652e0bb9",
   "position": {
     "x": 32,
-    "y": 852,
+    "y": 890,
     "width": 1216,
     "height": 44,
     "z": 19000,
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Geography means origin for imports and destination for exports. Net imports are a trade balance, not domestic supply or consumption.",
+                    "value": "Geography = import origin / export destination. Net imports = imports minus exports; this is a trade balance.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "EIA public data • Jan 2016–Jun 2026 extraction window • Million barrels = source MBBL ÷ 1,000. Filters are local to each page.",
+                    "value": "EIA public data • Jan 2016–Jun 2026 window • Volumes: million barrels = source MBBL ÷ 1,000. Totals sum selected months.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

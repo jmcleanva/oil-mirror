@@ -3,9 +3,9 @@
   "name": "21ccde3ad8ffad555b6d",
   "position": {
     "x": 32,
-    "y": 356,
+    "y": 400,
     "width": 1216,
-    "height": 32,
+    "height": 44,
     "z": 17000,
     "tabOrder": 17000
   },
@@ -20,7 +20,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Grade filters imports. Exports and net imports are blank while a grade is selected; clear the grade slicer to compare trade flows.",
+                    "value": "Import grade filters imports only. With a grade selected, exports and net imports are blank.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "fontWeight": "normal",
+                      "color": "#526577"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Clear the grade slicer or grade-table selection to compare both flows.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

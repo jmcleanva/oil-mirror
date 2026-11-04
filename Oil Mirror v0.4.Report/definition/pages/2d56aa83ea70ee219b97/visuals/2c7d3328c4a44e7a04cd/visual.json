@@ -3,9 +3,9 @@
   "name": "2c7d3328c4a44e7a04cd",
   "position": {
     "x": 32,
-    "y": 256,
+    "y": 284,
     "width": 396,
-    "height": 94,
+    "height": 104,
     "z": 14000,
     "tabOrder": 14000
   },
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Imports • selected period'"
+                  "Value": "'Imports • period total (million barrels)'"
                 }
               }
             },

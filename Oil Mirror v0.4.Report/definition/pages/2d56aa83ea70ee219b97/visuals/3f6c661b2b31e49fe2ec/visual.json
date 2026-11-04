@@ -3,9 +3,9 @@
   "name": "3f6c661b2b31e49fe2ec",
   "position": {
     "x": 32,
-    "y": 66,
+    "y": 62,
     "width": 800,
-    "height": 28,
+    "height": 40,
     "z": 2000,
     "tabOrder": 2000
   },
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where does imported crude come from, where does it enter, and what grades are imported?",
+                    "value": "Where does imported crude come from, where does it enter, and which grades?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

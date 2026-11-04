@@ -3,9 +3,9 @@
   "name": "5f13bb09f7dd0388d526",
   "position": {
     "x": 808,
-    "y": 400,
+    "y": 456,
     "width": 440,
-    "height": 254,
+    "height": 234,
     "z": 19000,
     "tabOrder": 19000
   },
@@ -44,7 +44,7 @@
               },
               "queryRef": "_CALCS.Imports (million barrels)",
               "nativeQueryRef": "Imports (million barrels)",
-              "displayName": "Imports • million barrels"
+              "displayName": "Imports"
             },
             {
               "field": {
@@ -59,7 +59,7 @@
               },
               "queryRef": "_CALCS.Exports (million barrels)",
               "nativeQueryRef": "Exports (million barrels)",
-              "displayName": "Exports • million barrels"
+              "displayName": "Exports"
             }
           ]
         }
@@ -283,7 +283,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'U.S. districts • trade reporting geography'"
+                  "Value": "'U.S. districts • million barrels'"
                 }
               }
             },

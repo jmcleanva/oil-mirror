@@ -3,9 +3,9 @@
   "name": "467fc0c01121a1ee6037",
   "position": {
     "x": 32,
-    "y": 400,
+    "y": 456,
     "width": 760,
-    "height": 254,
+    "height": 234,
     "z": 18000,
     "tabOrder": 18000
   },
@@ -44,7 +44,7 @@
               },
               "queryRef": "_CALCS.Imports (million barrels)",
               "nativeQueryRef": "Imports (million barrels)",
-              "displayName": "Imports • million barrels"
+              "displayName": "Imports"
             },
             {
               "field": {
@@ -59,7 +59,7 @@
               },
               "queryRef": "_CALCS.Exports (million barrels)",
               "nativeQueryRef": "Exports (million barrels)",
-              "displayName": "Exports • million barrels"
+              "displayName": "Exports"
             },
             {
               "field": {
@@ -74,7 +74,7 @@
               },
               "queryRef": "_CALCS.Net Imports (million barrels)",
               "nativeQueryRef": "Net Imports (million barrels)",
-              "displayName": "Net imports • million barrels"
+              "displayName": "Net Imports"
             }
           ]
         }
@@ -298,7 +298,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Foreign geography • import origin / export destination'"
+                  "Value": "'Foreign geography • million barrels'"
                 }
               }
             },

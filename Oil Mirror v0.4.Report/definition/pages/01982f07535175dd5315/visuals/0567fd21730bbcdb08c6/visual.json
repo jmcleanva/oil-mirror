@@ -3,9 +3,9 @@
   "name": "0567fd21730bbcdb08c6",
   "position": {
     "x": 852,
-    "y": 256,
+    "y": 284,
     "width": 396,
-    "height": 94,
+    "height": 104,
     "z": 15000,
     "tabOrder": 15000
   },
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net imports • imports minus exports'"
+                  "Value": "'Net imports • period total (million barrels)'"
                 }
               }
             },

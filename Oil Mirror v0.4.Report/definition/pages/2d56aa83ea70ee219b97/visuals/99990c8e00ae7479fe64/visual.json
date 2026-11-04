@@ -3,9 +3,9 @@
   "name": "99990c8e00ae7479fe64",
   "position": {
     "x": 32,
-    "y": 160,
+    "y": 164,
     "width": 340,
-    "height": 80,
+    "height": 104,
     "z": 10000,
     "tabOrder": 10000
   },
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Period • month start'"
+                  "Value": "'Months • start / end'"
                 }
               }
             },

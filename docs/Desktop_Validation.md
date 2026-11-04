@@ -8,6 +8,8 @@ This branch is an implementation for review, not a completed release. Do not mer
 2. In GitHub Desktop with `oil-mirror` selected, choose **Fetch origin**. Open **Current branch**, then select **build/four-page-working-report**. Pull that branch if prompted. Pulling `main` alone will not retrieve this proposed build.
 3. Choose **Show in Explorer** and open `Oil Mirror v0.4.pbip`. The filename is intentionally unchanged. Refresh if prompted, then save.
 
+For the presentation pass, start with the short [layout review](Presentation_Review.md#desktop-review-still-needed). The [Overview walkthrough](Overview_Walkthrough.md) explains the first page in plain language. Analytical pages now use a 1280 × 940 canvas; confirm readability at your normal zoom.
+
 ## Short acceptance check
 
 | Check | What to look for |

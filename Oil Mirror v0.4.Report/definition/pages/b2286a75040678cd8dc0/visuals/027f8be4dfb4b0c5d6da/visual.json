@@ -3,9 +3,9 @@
   "name": "027f8be4dfb4b0c5d6da",
   "position": {
     "x": 32,
-    "y": 66,
+    "y": 62,
     "width": 800,
-    "height": 28,
+    "height": 40,
     "z": 2000,
     "tabOrder": 2000
   },
@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Where does crude oil exported from the United States go, and which districts report it?",
+                    "value": "Where do U.S. crude exports go, and which districts report them?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

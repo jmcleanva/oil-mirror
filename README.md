@@ -17,5 +17,7 @@ The `build/four-page-working-report` branch develops Overview, Imports, Exports 
 
 - [Design choices and measure filter contracts](docs/Four_Page_Design.md)
 - [Desktop validation checklist and branch instructions](docs/Desktop_Validation.md)
+- [Plain-language Overview walkthrough](docs/Overview_Walkthrough.md)
+- [Presentation review and remaining Desktop checks](docs/Presentation_Review.md)
 
 Run `python tools/validate_project.py` for structural checks. To verify that source and structural model definitions remain unchanged, add `--baseline <baseline-commit-or-ref>`. This does not run DAX, refresh data or render visuals.

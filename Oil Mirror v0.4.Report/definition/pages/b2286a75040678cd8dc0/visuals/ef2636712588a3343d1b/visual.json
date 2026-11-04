@@ -3,9 +3,9 @@
   "name": "ef2636712588a3343d1b",
   "position": {
     "x": 442,
-    "y": 256,
+    "y": 284,
     "width": 396,
-    "height": 94,
+    "height": 104,
     "z": 14000,
     "tabOrder": 14000
   },
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gulf Coast (PADD 3) • selected exports'"
+                  "Value": "'Gulf Coast • share of selected exports'"
                 }
               }
             },

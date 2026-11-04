@@ -3,7 +3,7 @@
   "name": "e90cfa65b782244eb5cd",
   "position": {
     "x": 808,
-    "y": 670,
+    "y": 706,
     "width": 440,
     "height": 168,
     "z": 21000,
@@ -44,7 +44,7 @@
               },
               "queryRef": "_CALCS.Imports (million barrels)",
               "nativeQueryRef": "Imports (million barrels)",
-              "displayName": "Imports • million barrels"
+              "displayName": "Imports"
             }
           ]
         }
@@ -268,7 +268,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Import grades • exports unavailable'"
+                  "Value": "'Import grades • million barrels'"
                 }
               }
             },

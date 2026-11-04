@@ -3,9 +3,9 @@
   "name": "c2298b831e1162951147",
   "position": {
     "x": 32,
-    "y": 256,
+    "y": 284,
     "width": 396,
-    "height": 94,
+    "height": 104,
     "z": 13000,
     "tabOrder": 13000
   },
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exports • selected period'"
+                  "Value": "'Exports • period total (million barrels)'"
                 }
               }
             },
