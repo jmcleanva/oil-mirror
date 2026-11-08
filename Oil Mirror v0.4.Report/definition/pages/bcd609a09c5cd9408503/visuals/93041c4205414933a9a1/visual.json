@@ -3,7 +3,7 @@
   "name": "93041c4205414933a9a1",
   "position": {
     "x": 736,
-    "y": 164,
+    "y": 112,
     "width": 248,
     "height": 104,
     "z": 12000,
@@ -62,24 +62,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'U.S. reporting district (PADD)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
                 }
               }
             }
@@ -170,7 +152,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

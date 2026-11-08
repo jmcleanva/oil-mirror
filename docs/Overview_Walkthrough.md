@@ -6,7 +6,7 @@ This is a guide to the proposed report, not a record that the figures have passe
 
 ## 1. Read the selection before the numbers
 
-The three controls below navigation define what the page shows. Power BI calls these controls *slicers*: they restrict the records used in a calculation.
+The compact header uses the same Home button, page-title styling and Dataset label as the Risk reference. Home returns to Cover, and report tabs also allow page movement where available. The three controls below the header define what the page shows. Power BI calls these controls *slicers*: they restrict the records used in a calculation.
 
 | Control | What it selects | What to keep in mind |
 |---|---|---|
@@ -64,4 +64,4 @@ The [Desktop checklist](Desktop_Validation.md) provides the formal checks. For t
 
 The reading order is selection → period totals → monthly change → origins and destinations. Units are repeated beside the large figures because a number detached from its unit can be misread. The footer carries scope and interpretation reminders; Sources & notes carries the fuller methodology.
 
-The presentation pass gives slicers and cards more room, uses shorter labels and keeps the existing analytical content. We still need to judge the actual page in Desktop: whether the controls fit, the numbers are readable, the colors work for you and each visual helps answer the question. Anything that makes the page harder to understand is open to revision.
+The family styling pass keeps roomy slicers and cards, shorter labels and the existing analytical content. Summary tiles share one neutral fill and dark figure color; blue and teal identify the flows in charts. We still need to judge the actual page in Desktop: whether the controls fit, the numbers are readable, the colors work for you and each visual helps answer the question. Anything that makes the page harder to understand is open to revision.

@@ -3,7 +3,7 @@
   "name": "d25d1141d31f21f60091",
   "position": {
     "x": 778,
-    "y": 654,
+    "y": 602,
     "width": 470,
     "height": 220,
     "z": 18000,
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -285,31 +285,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Export districts (PADD)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

@@ -3,7 +3,7 @@
   "name": "176d03330f296db69656",
   "position": {
     "x": 654,
-    "y": 198,
+    "y": 146,
     "width": 594,
     "height": 104,
     "z": 13000,
@@ -23,9 +23,9 @@
                     "value": "EIA API v2: crude-oil-imports (imports) and petroleum/move/expcp (exports, product EPC0). Imports: month × origin × port district × grade. Exports: month × export district × destination. Separate facts share month and geography dimensions.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#243746"
+                      "color": "#252423"
                     }
                   }
                 ]

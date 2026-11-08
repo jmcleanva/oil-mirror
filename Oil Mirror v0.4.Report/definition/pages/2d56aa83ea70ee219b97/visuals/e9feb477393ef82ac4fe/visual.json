@@ -3,7 +3,7 @@
   "name": "e9feb477393ef82ac4fe",
   "position": {
     "x": 620,
-    "y": 654,
+    "y": 602,
     "width": 304,
     "height": 220,
     "z": 19000,
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -285,31 +285,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Entry districts (PADD)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

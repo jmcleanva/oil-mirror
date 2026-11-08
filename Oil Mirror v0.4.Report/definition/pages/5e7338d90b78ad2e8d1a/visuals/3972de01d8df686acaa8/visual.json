@@ -3,7 +3,7 @@
   "name": "3972de01d8df686acaa8",
   "position": {
     "x": 32,
-    "y": 198,
+    "y": 146,
     "width": 594,
     "height": 104,
     "z": 11000,
@@ -23,9 +23,9 @@
                     "value": "Where does foreign crude entering the U.S. come from, and where do U.S. crude exports go? This build covers monthly external crude trade from Jan 2016 through Jun 2026. It does not describe the entire domestic oil system.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#243746"
+                      "color": "#252423"
                     }
                   }
                 ]

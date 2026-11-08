@@ -3,7 +3,7 @@
   "name": "cd302a4fe4dd7533adab",
   "position": {
     "x": 32,
-    "y": 308,
+    "y": 256,
     "width": 594,
     "height": 28,
     "z": 14000,
@@ -22,10 +22,10 @@
                   {
                     "value": "Volumes and shares",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

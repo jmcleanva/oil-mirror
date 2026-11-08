@@ -15,7 +15,7 @@ This proposal advances the existing four pages using their existing public-data 
 | Exports | Explain the export side | Period, destination and district filters; export total, Gulf Coast share and Top 5 share; monthly trend; destination and export-district rankings |
 | Trade Explorer | Expose the detail behind comparisons | Filters; selected totals; geography, district, chronological monthly and import-grade tables |
 
-All four analytical pages use a consistent 1280 × 940 canvas after the presentation pass (Sources & notes remains 1280 × 900), common navigation, restrained blue imports/teal exports, readable explicit units, and local page filters. Sources & notes is rebuilt around the oil-trade model. Cover keeps its existing identity and destination buttons; their page references are repaired. The Header asset is retained but hidden from the reading view. Existing QA pages remain available for development.
+All four analytical pages and Sources & notes use a 1280 × 900 canvas. A compact Risk Mirror family header provides Home, the page title and a right-aligned Dataset label. Cover and report tabs provide page navigation. Neutral summary tiles, readable explicit units and local page filters preserve the analytical layout; blue imports/teal exports remain on chart marks. Sources & notes is rebuilt around the oil-trade model. Cover keeps its existing identity and destination buttons; their page references are repaired. The Header asset is retained but hidden from the reading view. Existing QA pages remain available for development.
 
 ## Important design choices
 
@@ -51,13 +51,13 @@ Expected selection cases were reviewed algebraically: Canada-only gives Canada s
 
 Run `python tools/validate_project.py` for JSON parsing, current field bindings, role mappings, navigation targets, unique identifiers, page containment/non-overlap, relationship endpoints and unchanged scope. `--baseline <existing-git-ref>` also compares all ingestion/structural model files and the measure-table M partition to a known baseline.
 
-Preparation checks passed for all 147 report JSON files against their declared Microsoft schemas (nine schema documents, zero errors). The structural validator also passed: 12 pages, 132 visual containers, 36 valid navigation targets and 15 measures. All ingestion/structural TMDL definitions and the measure-table M partition were byte-identical to the baseline. A separate geometric layout inspection checks the planned canvas. Neither validates every visual-specific formatting property. There is no Power BI Desktop/DAX engine in this environment: M execution, DAX execution, loaded totals, real visual rendering and interactions remain Desktop acceptance checks. No data values or screenshots of fabricated analytical results are included.
+The original four-page preparation checks passed for 147 report JSON files (nine schema documents), 12 pages, 132 visual containers, 36 navigation targets and 15 measures. The later family-header pass removes 25 duplicated navigation buttons; the current structural counts are 122 report JSON files, 12 pages, 107 visual containers, 11 navigation targets and the same 15 measures. All ingestion/structural TMDL definitions and the measure-table M partition were byte-identical to the baseline. A separate geometric layout inspection checks the planned canvas. Neither validates every visual-specific formatting property. There is no Power BI Desktop/DAX engine in this environment: M execution, DAX execution, loaded totals, real visual rendering and interactions remain Desktop acceptance checks. No data values or screenshots of fabricated analytical results are included.
 
 The earlier mapping/completeness concerns remain recorded validation work. They are not hidden by the page build and are not claimed fixed. If actual DAX or renderer behavior differs from the contracts above, revise this branch before merging.
 
 ## Presentation follow-up
 
-The [presentation review](Presentation_Review.md) records the adjustments to spacing, labels and table headers, with the remaining Desktop checks. The [Overview walkthrough](Overview_Walkthrough.md) explains the existing analytical choices in plain language. This pass changes no measures or source/model definitions.
+The [presentation review](Presentation_Review.md) records current spacing, labels, table formatting and Desktop checks. The [family visual standard](Mirror_Visual_Standard.md) documents the supplied Risk reference and the balance between a consistent header and evolving analytical layouts. The [Overview walkthrough](Overview_Walkthrough.md) explains the existing analytical choices in plain language. This pass changes no measures or source/model definitions.
 
 ## Primary references
 

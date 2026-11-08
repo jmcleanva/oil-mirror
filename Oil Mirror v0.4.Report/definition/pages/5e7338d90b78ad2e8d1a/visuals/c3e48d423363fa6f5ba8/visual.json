@@ -3,7 +3,7 @@
   "name": "c3e48d423363fa6f5ba8",
   "position": {
     "x": 654,
-    "y": 164,
+    "y": 112,
     "width": 594,
     "height": 28,
     "z": 12000,
@@ -22,10 +22,10 @@
                   {
                     "value": "Sources and observation grain",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

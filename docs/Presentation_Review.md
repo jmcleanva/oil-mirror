@@ -1,42 +1,44 @@
-# Presentation review — four-page working build
+# Presentation review — current four-page working build
 
-## Scope of this pass
+## Current design direction
 
-Reviewed Overview, Imports, Exports and Trade Explorer for repeated-label consistency, text length, control/card space and the reading order from filters to totals to detail. This is a modest presentation pass on `build/four-page-working-report`. The four pages retain their existing visuals, navigation targets, field bindings and calculations. No pages, datasets or analytical features are added.
+The working build now follows the supplied Risk Mirror v2.1 report for its compact header and Home button. It retains Oil Mirror's analytical tiles and uses a restrained palette. This supersedes the earlier full navigation row and 1280 × 940 presentation proposal.
+
+The [family visual standard](Mirror_Visual_Standard.md) records the exact reference objects, positions, theme inheritance and font roles. The four analytical pages and Sources & notes are in scope. Cover, QA and the hidden template remain unchanged.
 
 ## Findings and changes
 
-| Likely problem | Presentation change | Reason |
-|---|---|---|
-| The 80-pixel slicer row leaves little room for a Between date control's header, inputs and slider | Increased slicer height to 104 pixels; aligned the row on all four pages | Gives the existing control more room without changing its mode or field |
-| Wrapped card titles compete with 28-point figures inside 94-pixel cards | Increased numeric-card height to 104 pixels | Accommodates titles and values with the existing padding |
-| Large values rely on a distant footer for units and period meaning | Card titles now say period total and million barrels | Keeps the interpretation beside the number; percentage cards retain their share labels |
-| The date-range card has no context label and only 30 pixels of height | Added the title Selected months and increased height to 40 pixels | Separates selected calendar bounds from source freshness |
-| Longer questions, district titles and footer notes can crowd their containers | Shortened wording and kept footer text to two deliberate lines | Preserves definitions while reducing text density |
-| Explorer table column names repeat long unit phrases | Shortened measure display labels to Imports, Exports and Net Imports; placed million barrels in each table title | Reduces header wrapping, especially in the narrower district table; field bindings are unchanged |
-| Explorer's grade explanation can wrap in a short box | Split it into two lines with a 44-pixel container | Keeps the comparison safeguard and its clearing instruction visible |
-| Extra room for controls would otherwise squeeze the charts | Increased the four analytical canvases from 1280 × 900 to 1280 × 940 and repositioned their rows | Preserves the existing trend/ranking heights and lower-table height; Explorer's upper tables lose 20 pixels and remain scrollable |
+| Problem or design decision | Current treatment |
+|---|---|
+| Large product/page heading and repeated buttons diverged from the established family | Copied the Risk reference's compact page title, right-aligned Dataset label and small Home button; removed the five other navigation buttons from each of the five pages |
+| Full navigation duplicated Cover/report tabs and the active button rendered blank in the supplied Overview screenshot | Use Home plus Cover/report tabs. The former active button is removed rather than restyled. Verify the final distribution environment still gives readers convenient page access. |
+| Multiple colored card values competed with the analysis | All numeric cards now share dark text and one light gray fill. Blue and teal remain on chart marks to identify imports/exports. |
+| Type size drift | Header styles are copied exactly, including inherited font settings. Body, callout and title roles follow the shared theme; summary figures use its 24-point DIN callout style. |
+| Explorer table headers had long unit phrases and custom colors | Keep the shortened flow names and unit-bearing titles; use the reference's theme defaults for table text and alternating rows. |
+| Date-control/card space was tight in the first build | Retain 104-pixel slicer rows and 104-pixel numeric cards from the spacing pass. Selected months retains its label and 40-pixel container. |
+| Navigation removal frees space | Move page bodies up 52 pixels. Retain chart and table sizes, and return the analytical canvases to 1280 × 900. |
+| Dense interpretation notes | Keep concise footer lines, explicit period/units and the two-line Explorer grade safeguard. |
 
-The palette, navigation, font families, charts, sorts, analytical scope and model remain as in the prior build. Sources & notes and the retained Cover/QA/template pages are outside this presentation pass. At Fit to page the taller canvas may make the page slightly smaller; its actual readability must be judged in Desktop.
+No analytical visuals, measures, filters, relationships, dataset scope or source queries are added or changed. Header/navigation elements are replaced or removed as described; source/context labels remain informational.
 
-## Validation record
+## Validation and limits
 
-Checks passed for this pass: all 147 report JSON files validated against nine declared Microsoft schema documents with zero errors; the structural validator passed for 12 pages, 132 containers, 36 navigation targets and 15 measures. The approximate text/card budget check reported no overflow. Additional comparisons check that every semantic-model file is byte-identical to the previous branch version, that pages outside these four are untouched, and that every visual's identity, field binding, role mapping, sorting and navigation target is preserved. Query display labels are the only query metadata changed. Layout bounds, non-overlap and an approximate text-layout proof are checked without simulating data.
+Run `python tools/validate_project.py --baseline <previous-git-ref>` for structural checks. The style pass is also checked against declared Microsoft JSON schemas, reference-header object equality after text/target substitution, unchanged semantic-model bytes, preserved analytical queries/sorts and slicer modes, page bounds, navigation targets and approximate text fit. Results for this pass: 122 report JSON files passed nine declared schema documents with zero errors; structural checks passed for 12 pages, 107 containers, 11 navigation targets and 15 measures. All five reference headers matched after text/target substitutions. Model-byte, analytical-query, sort, slicer-mode, outside-page and approximate text-budget comparisons passed.
 
-The existing static validator checks the unsupported TMDL `description:` property that blocked the first Desktop opening. This pass does not edit TMDL. Structural and schema checks do not execute DAX, refresh data, or validate every visual-specific formatting setting.
+The user's Overview screenshot confirmed that the prior branch opens and renders, and exposed the blank active navigation button. It does not establish that every measure, interaction or source total passed validation. Styling changes still need a new Desktop review.
 
-## Desktop review still needed
+A geometric/text proof is not a Power BI screenshot. There is no Power BI Desktop or DAX engine here. Theme inheritance, actual font rendering and every visual-specific format remain Desktop checks.
 
-- Open the fetched branch and check all four pages at Fit to page and at a comfortable zoom. Confirm the extra canvas height is helpful on the laptop.
-- Confirm the date inputs and slider fit; dropdown headers, long selected labels and slicer erasers remain usable.
-- Check the Selected months card shows both its label and the full date range. Check numeric cards display their titles, percentages and large values without clipping or automatic K/M scaling.
-- Confirm chart titles, district/geography labels and tooltips remain readable. The complete ranked set should scroll.
-- On Explorer, check that the shorter column headers correspond to the correct flow, unit-bearing table titles remain visible, and totals/monthly rows are readable with vertical/horizontal scrolling as necessary.
-- Select and clear an import grade. Confirm the two-line note remains visible and exports/net imports behave as described in the existing checklist.
-- Check the two-line footers and navigation buttons on every page. Capture any remaining overlap or truncation so the next adjustment can target the actual renderer.
+## Short Desktop review
 
-No screenshot of the four pages' reported spacing issues was supplied for this pass. These changes address likely risks found in the definitions, not a claim that the observed Desktop issues are all resolved. The previous measure, relationship, mapping, completeness and control-total acceptance checks still apply. Do not merge before joint review.
+- Open the fetched branch. On each analytical page and Sources & notes, confirm Home, compact title and Dataset label match the Risk family reference. Home should return to Cover; Ctrl+click in edit mode.
+- Confirm there is no repeated navigation row. Move between pages through Cover and report tabs. Check that the single-Home approach is suitable for the intended distribution format.
+- Check the 900-pixel canvas at normal laptop zoom. Date inputs/slider, dropdown labels, selected-months label, summary titles/values and footer should fit.
+- Confirm all numeric tiles share one neutral fill/dark value color. Chart legends and marks should preserve the import/export distinction.
+- On Explorer, check banded rows, header readability, numeric alignment and scrolling. Table titles supply the unit: million barrels.
+- On Sources & notes, check section headings, paragraphs and latest-loaded-month cards for clipping after the header change.
+- Use the existing [analytical checklist](Desktop_Validation.md) to verify measures and filters separately. This styling pass does not validate the data.
 
 ## Reading companion
 
-[Understanding Overview](Overview_Walkthrough.md) explains the page one element at a time, including selected-period totals, shared geography roles and a small practice sequence. It is intended to support the owner's review and understanding before further expansion.
+[Understanding Overview](Overview_Walkthrough.md) explains selected-period totals, units, filters and geography roles with one small practice sequence. We can review one element at a time before expanding the product. Do not merge before joint review.

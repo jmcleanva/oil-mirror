@@ -3,7 +3,7 @@
   "name": "88eed36569b7b7998cbe",
   "position": {
     "x": 654,
-    "y": 596,
+    "y": 544,
     "width": 594,
     "height": 28,
     "z": 24000,
@@ -22,10 +22,10 @@
                   {
                     "value": "Evidence and validation",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

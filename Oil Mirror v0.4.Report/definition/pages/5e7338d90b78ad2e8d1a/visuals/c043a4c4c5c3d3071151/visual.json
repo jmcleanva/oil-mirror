@@ -3,7 +3,7 @@
   "name": "c043a4c4c5c3d3071151",
   "position": {
     "x": 32,
-    "y": 164,
+    "y": 112,
     "width": 594,
     "height": 28,
     "z": 10000,
@@ -22,10 +22,10 @@
                   {
                     "value": "The question and boundary",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

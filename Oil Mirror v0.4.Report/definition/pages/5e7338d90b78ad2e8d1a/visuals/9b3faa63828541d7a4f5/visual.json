@@ -3,7 +3,7 @@
   "name": "9b3faa63828541d7a4f5",
   "position": {
     "x": 654,
-    "y": 630,
+    "y": 578,
     "width": 594,
     "height": 104,
     "z": 25000,
@@ -23,9 +23,9 @@
                     "value": "This is a working build. Source completeness, mapping joins and control totals still require recorded validation. Refresh reruns the saved queries; it does not advance the Jun 2026 cutoff. Latest loaded months are shown below, independent of page selections.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#243746"
+                      "color": "#252423"
                     }
                   }
                 ]

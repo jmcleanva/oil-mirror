@@ -3,7 +3,7 @@
   "name": "b7ba2fa280547c984d7c",
   "position": {
     "x": 32,
-    "y": 404,
+    "y": 352,
     "width": 1216,
     "height": 234,
     "z": 17000,
@@ -102,7 +102,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -310,31 +310,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Monthly imports • selected origin, district and grade'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

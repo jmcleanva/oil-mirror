@@ -3,7 +3,7 @@
   "name": "96e46461bcf2bc63dd9c",
   "position": {
     "x": 654,
-    "y": 452,
+    "y": 400,
     "width": 594,
     "height": 28,
     "z": 20000,
@@ -22,10 +22,10 @@
                   {
                     "value": "History and limitations",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

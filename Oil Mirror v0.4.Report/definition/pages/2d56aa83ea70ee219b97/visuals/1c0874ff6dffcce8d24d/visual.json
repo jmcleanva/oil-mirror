@@ -3,7 +3,7 @@
   "name": "1c0874ff6dffcce8d24d",
   "position": {
     "x": 32,
-    "y": 654,
+    "y": 602,
     "width": 572,
     "height": 220,
     "z": 18000,
@@ -94,7 +94,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -139,7 +139,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -285,31 +285,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Import origins • ranked'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

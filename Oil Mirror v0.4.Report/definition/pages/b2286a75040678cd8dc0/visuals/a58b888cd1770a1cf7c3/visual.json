@@ -3,7 +3,7 @@
   "name": "a58b888cd1770a1cf7c3",
   "position": {
     "x": 32,
-    "y": 404,
+    "y": 352,
     "width": 1216,
     "height": 234,
     "z": 16000,
@@ -102,7 +102,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#526577'"
+                      "Value": "'#605E5C'"
                     }
                   }
                 }
@@ -310,31 +310,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Monthly exports • selected destination and district'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

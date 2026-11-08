@@ -3,7 +3,7 @@
   "name": "0567fd21730bbcdb08c6",
   "position": {
     "x": 852,
-    "y": 284,
+    "y": 232,
     "width": 396,
     "height": 104,
     "z": 15000,
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "24D"
                 }
               }
             },
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#17324D'"
+                      "Value": "'#252423'"
                     }
                   }
                 }
@@ -66,7 +66,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'DIN'"
                 }
               }
             }
@@ -163,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#F5F5F5'"
                     }
                   }
                 }
@@ -193,31 +193,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Net imports • period total (million barrels)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

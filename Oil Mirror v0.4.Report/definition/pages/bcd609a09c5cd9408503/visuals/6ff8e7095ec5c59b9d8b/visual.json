@@ -3,7 +3,7 @@
   "name": "6ff8e7095ec5c59b9d8b",
   "position": {
     "x": 32,
-    "y": 164,
+    "y": 112,
     "width": 340,
     "height": 104,
     "z": 10000,
@@ -62,24 +62,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Months • start / end'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
                 }
               }
             }
@@ -170,7 +152,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

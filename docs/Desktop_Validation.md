@@ -8,14 +8,14 @@ This branch is an implementation for review, not a completed release. Do not mer
 2. In GitHub Desktop with `oil-mirror` selected, choose **Fetch origin**. Open **Current branch**, then select **build/four-page-working-report**. Pull that branch if prompted. Pulling `main` alone will not retrieve this proposed build.
 3. Choose **Show in Explorer** and open `Oil Mirror v0.4.pbip`. The filename is intentionally unchanged. Refresh if prompted, then save.
 
-For the presentation pass, start with the short [layout review](Presentation_Review.md#desktop-review-still-needed). The [Overview walkthrough](Overview_Walkthrough.md) explains the first page in plain language. Analytical pages now use a 1280 × 940 canvas; confirm readability at your normal zoom.
+For the presentation pass, start with the short [layout review](Presentation_Review.md#desktop-review-still-needed). The [Overview walkthrough](Overview_Walkthrough.md) explains the first page in plain language. Analytical pages use a 1280 × 900 canvas and the compact Risk family header; confirm readability at your normal zoom.
 
 ## Short acceptance check
 
 | Check | What to look for |
 |---|---|
 | Open and layout | No model or visual errors. On all four pages, titles, slicers, figures and footer fit. Check card values do not receive unwanted K/M abbreviations; the displayed unit is million barrels. |
-| Navigation | From Cover, visit all five destinations. Use the new navigation row on each analytical page and Sources & notes. In Desktop edit mode use Ctrl+click for buttons. Every Home button returns to Cover. |
+| Navigation | From Cover, visit all five destinations. Use Home on each analytical page and Sources & notes to return to Cover; use the report tabs for direct page movement where available. There should be no repeated navigation row. In Desktop edit mode use Ctrl+click for buttons. |
 | Period | Change the month-start date range. The selected-period label, totals and chronological trend/detail should update. The available calendar remains Jan 2016–Jun 2026; selected bounds do not imply every source has data through the end. |
 | Volume | For a familiar single month, the displayed import/export volumes equal the original MBBL totals divided by 1,000. Net imports = imports minus exports when both are available; a missing flow leaves net imports blank. |
 | Canada share | On Imports, choose Canada alone: 100% if positive imports exist. Choose one other positive-volume geography: Canada share is 0%. Clear geography: Canada share is Canada divided by the selected total. Keep the same district, period and grade when checking. |

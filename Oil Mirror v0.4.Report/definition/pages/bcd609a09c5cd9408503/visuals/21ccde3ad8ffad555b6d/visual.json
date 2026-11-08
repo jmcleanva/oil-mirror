@@ -3,7 +3,7 @@
   "name": "21ccde3ad8ffad555b6d",
   "position": {
     "x": 32,
-    "y": 400,
+    "y": 348,
     "width": 1216,
     "height": 44,
     "z": 17000,
@@ -23,9 +23,9 @@
                     "value": "Import grade filters imports only. With a grade selected, exports and net imports are blank.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#526577"
+                      "color": "#252423"
                     }
                   }
                 ]
@@ -36,9 +36,9 @@
                     "value": "Clear the grade slicer or grade-table selection to compare both flows.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#526577"
+                      "color": "#252423"
                     }
                   }
                 ]

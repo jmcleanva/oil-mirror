@@ -3,7 +3,7 @@
   "name": "a5c218c3c74a3f77b87f",
   "position": {
     "x": 654,
-    "y": 342,
+    "y": 290,
     "width": 594,
     "height": 104,
     "z": 17000,
@@ -23,9 +23,9 @@
                     "value": "PADD means one of five broad U.S. petroleum reporting districts. Imports use the port district; exports use the source export district. Neither traces production or final refining. EIA destinations can include territories. Export grade detail is unavailable.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#243746"
+                      "color": "#252423"
                     }
                   }
                 ]

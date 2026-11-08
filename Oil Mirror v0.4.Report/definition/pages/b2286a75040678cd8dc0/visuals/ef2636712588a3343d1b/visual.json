@@ -3,7 +3,7 @@
   "name": "ef2636712588a3343d1b",
   "position": {
     "x": 442,
-    "y": 284,
+    "y": 232,
     "width": 396,
     "height": 104,
     "z": 14000,
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "24D"
                 }
               }
             },
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#087F8C'"
+                      "Value": "'#252423'"
                     }
                   }
                 }
@@ -66,7 +66,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'DIN'"
                 }
               }
             }
@@ -163,7 +163,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#F5F5F5'"
                     }
                   }
                 }
@@ -193,31 +193,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Gulf Coast • share of selected exports'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },

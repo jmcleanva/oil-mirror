@@ -3,9 +3,9 @@
   "name": "06e188b82d6c14961915",
   "position": {
     "x": 32,
-    "y": 62,
+    "y": 64,
     "width": 800,
-    "height": 40,
+    "height": 32,
     "z": 2000,
     "tabOrder": 2000
   },
@@ -23,9 +23,9 @@
                     "value": "Explore selected crude trade volumes by geography, district and month.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#526577"
+                      "color": "#605E5C"
                     }
                   }
                 ]

@@ -3,7 +3,7 @@
   "name": "383fd258957b4d3ca054",
   "position": {
     "x": 654,
-    "y": 486,
+    "y": 434,
     "width": 594,
     "height": 104,
     "z": 21000,
@@ -23,9 +23,9 @@
                     "value": "2016 is the common analytical start following the change in U.S. crude-export restrictions in Dec 2015. The extraction stops at Jun 2026; actual latest observations can differ by source. Partial-year totals are not full-year comparisons. EIA can revise and independently round values.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#243746"
+                      "color": "#252423"
                     }
                   }
                 ]

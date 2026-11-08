@@ -3,7 +3,7 @@
   "name": "afea2ffdb2b2c56e6224",
   "position": {
     "x": 32,
-    "y": 890,
+    "y": 838,
     "width": 1216,
     "height": 44,
     "z": 19000,
@@ -25,7 +25,7 @@
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#526577"
+                      "color": "#605E5C"
                     }
                   }
                 ]
@@ -38,7 +38,7 @@
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
                       "fontWeight": "normal",
-                      "color": "#526577"
+                      "color": "#605E5C"
                     }
                   }
                 ]

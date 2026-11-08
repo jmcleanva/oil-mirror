@@ -3,7 +3,7 @@
   "name": "b008fa86a053f6576ff6",
   "position": {
     "x": 32,
-    "y": 596,
+    "y": 544,
     "width": 594,
     "height": 28,
     "z": 22000,
@@ -22,10 +22,10 @@
                   {
                     "value": "Interpretation and development status",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#17324D"
+                      "color": "#252423"
                     }
                   }
                 ]

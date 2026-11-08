@@ -3,7 +3,7 @@
   "name": "f72126f648ffd2e49001",
   "position": {
     "x": 996,
-    "y": 164,
+    "y": 112,
     "width": 252,
     "height": 104,
     "z": 13000,
@@ -62,24 +62,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Import grade'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#243746'"
-                    }
-                  }
                 }
               }
             }
@@ -170,7 +152,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F6FA'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
