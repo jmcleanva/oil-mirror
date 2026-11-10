@@ -64,6 +64,13 @@
                   "Value": "'Months • start / end'"
                 }
               }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }

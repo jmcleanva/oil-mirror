@@ -41,6 +41,10 @@ Blue imports and teal exports remain on analytical marks, including the comparis
 
 Explorer tables inherit the same default formatting as the Risk reference, including its normal alternating-row treatment. Confirm banding, header sizing and numeric alignment in Desktop; the generic JSON schema cannot establish those renderer details.
 
+## Filter-row heading consistency
+
+Date-range headings must use the same size as the other filter headings on that row. The Month Start / End caption must not inherit a smaller compact-date default. On Overview, Imports, Exports and Trade Explorer, the date slicer header is explicitly set to the shared theme header-class size of 12 points using the slicer `header.textSize` property. The date-input values, other headers, font families, colors and layout are unchanged. This is a deliberate size-consistency exception to the general preference for default formatting. Confirm the rendered caption matches adjacent dropdown headings in Desktop.
+
 ## Preserve useful innovations
 
 Keep the tiled grouping, clear units, selected-period labels, explanatory notes, chronological trends, ranked comparisons and Explorer detail. Layouts may differ according to their question. The family standard governs the frame and visual restraint, not a requirement to give every Mirror the same charts.

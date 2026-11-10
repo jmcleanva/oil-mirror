@@ -33,6 +33,10 @@ A geometric/text proof is not a Power BI screenshot. There is no Power BI Deskto
 
 The supplied theme contains a name only and no custom font settings. Its original file is preserved under `themes/`; the registered copy changes name metadata only. All 55 visual font-family overrides and 58 unnecessary size overrides are cleared. Theme registration, source/copy styling equivalence, unchanged model bytes and unchanged non-font visual definitions are checked separately from the prior layout checks. No new analytical feature, data scope or layout change is made.
 
+## Date-heading correction
+
+The supplied Exports screenshot showed the month start/end heading smaller than the adjacent destination/district headings. Only the date-header text-size setting is changed on the four pages with date selectors: 12 points, matching the shared theme header class. The visual standard now requires filter headings on the same row to match. No other header or date-input formatting changes are included. Check this comparison in Desktop on all four pages.
+
 ## Short Desktop review
 
 - Open the fetched branch. On each analytical page and Sources & notes, confirm Home, compact title and Dataset label match the Risk family reference. Home should return to Cover; Ctrl+click in edit mode.
