@@ -27,6 +27,10 @@ For the presentation pass, start with the short [layout review](Presentation_Rev
 
 If a card, slicer mode or axis setting differs in your Desktop version, record the page and screenshot. JSON schema validation cannot prove how the installed visual renderer will interpret every formatting property.
 
+## Recorded results
+
+The [validation log](Validation_Log.md) records the May 2026 national card comparison with EIA. It passes at displayed precision; exact sums and the other cases remain open.
+
 ## Data checks that still gate release
 
 The existing ingestion and mapping logic is preserved in this branch. This build does not claim to have resolved or executed the prior review's source validation:
