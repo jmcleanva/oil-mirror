@@ -22,8 +22,6 @@
                   {
                     "value": "Geography = import origin / export destination. Blank does not automatically mean zero. Filters apply to this page.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }
@@ -35,8 +33,6 @@
                   {
                     "value": "EIA public data • Jan 2016–Jun 2026 window • Volumes: million barrels = source MBBL ÷ 1,000. Totals sum selected months.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

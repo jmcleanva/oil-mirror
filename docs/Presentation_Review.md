@@ -4,7 +4,7 @@
 
 The working build now follows the supplied Risk Mirror v2.1 report for its compact header and Home button. It retains Oil Mirror's analytical tiles and uses a restrained palette. This supersedes the earlier full navigation row and 1280 × 940 presentation proposal.
 
-The [family visual standard](Mirror_Visual_Standard.md) records the exact reference objects, positions, theme inheritance and font roles. The four analytical pages and Sources & notes are in scope. Cover, QA and the hidden template remain unchanged.
+The [family visual standard](Mirror_Visual_Standard.md) records the exact reference objects, positions, theme inheritance and font roles. The four analytical pages and Sources & notes are in scope. Cover keeps its layout/content; the later default-theme pass clears one explicit Cover text-font choice. QA and the hidden template remain unchanged.
 
 ## Findings and changes
 
@@ -13,7 +13,7 @@ The [family visual standard](Mirror_Visual_Standard.md) records the exact refere
 | Large product/page heading and repeated buttons diverged from the established family | Copied the Risk reference's compact page title, right-aligned Dataset label and small Home button; removed the five other navigation buttons from each of the five pages |
 | Full navigation duplicated Cover/report tabs and the active button rendered blank in the supplied Overview screenshot | Use Home plus Cover/report tabs. The former active button is removed rather than restyled. Verify the final distribution environment still gives readers convenient page access. |
 | Multiple colored card values competed with the analysis | All numeric cards now share dark text and one light gray fill. Blue and teal remain on chart marks to identify imports/exports. |
-| Type size drift | Header styles are copied exactly, including inherited font settings. Body, callout and title roles follow the shared theme; summary figures use its 24-point DIN callout style. |
+| Font variation | The supplied renamed-default Mirror theme is registered. Manual font-family choices and unnecessary local point sizes are removed; existing numeric-card (24-point) and compact-context (10-point) sizes remain for fit. |
 | Explorer table headers had long unit phrases and custom colors | Keep the shortened flow names and unit-bearing titles; use the reference's theme defaults for table text and alternating rows. |
 | Date-control/card space was tight in the first build | Retain 104-pixel slicer rows and 104-pixel numeric cards from the spacing pass. Selected months retains its label and 40-pixel container. |
 | Navigation removal frees space | Move page bodies up 52 pixels. Retain chart and table sizes, and return the analytical canvases to 1280 × 900. |
@@ -29,11 +29,16 @@ The user's Overview screenshot confirmed that the prior branch opens and renders
 
 A geometric/text proof is not a Power BI screenshot. There is no Power BI Desktop or DAX engine here. Theme inheritance, actual font rendering and every visual-specific format remain Desktop checks.
 
+## Default-theme follow-up
+
+The supplied theme contains a name only and no custom font settings. Its original file is preserved under `themes/`; the registered copy changes name metadata only. All 55 visual font-family overrides and 58 unnecessary size overrides are cleared. Theme registration, source/copy styling equivalence, unchanged model bytes and unchanged non-font visual definitions are checked separately from the prior layout checks. No new analytical feature, data scope or layout change is made.
+
 ## Short Desktop review
 
 - Open the fetched branch. On each analytical page and Sources & notes, confirm Home, compact title and Dataset label match the Risk family reference. Home should return to Cover; Ctrl+click in edit mode.
 - Confirm there is no repeated navigation row. Move between pages through Cover and report tabs. Check that the single-Home approach is suitable for the intended distribution format.
 - Check the 900-pixel canvas at normal laptop zoom. Date inputs/slider, dropdown labels, selected-months label, summary titles/values and footer should fit.
+- Under View → Themes, confirm the imported Mirror theme is selected. Compare headings, notes, axes and table text with the first Mirrors. Default fonts can differ by visual role; confirm the result meets the intended consistency.
 - Confirm all numeric tiles share one neutral fill/dark value color. Chart legends and marks should preserve the import/export distinction.
 - On Explorer, check banded rows, header readability, numeric alignment and scrolling. Table titles supply the unit: million barrels.
 - On Sources & notes, check section headings, paragraphs and latest-loaded-month cards for clipping after the header change.

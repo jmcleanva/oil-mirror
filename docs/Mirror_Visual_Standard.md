@@ -12,21 +12,28 @@ Use a consistent family frame and allow the analysis beneath it to develop. The 
 
 The reference does not explicitly set a font family or point size on these header textboxes or the Home label. Their style is inherited. Risk and Oil contain byte-identical `CY25SU11` base-theme files, so the copied header retains the same inheritance rather than substituting an estimated screenshot font size.
 
-This header is applied to Overview, Imports, Exports, Trade Explorer and Sources & notes. The underlying methodology page's tab name remains About the Data. The Cover, QA pages and hidden Header template are outside this change.
+This header is applied to Overview, Imports, Exports, Trade Explorer and Sources & notes. The underlying methodology page's tab name remains About the Data. Cover keeps its original layout and content, with its explicit font-family override cleared in the subsequent default-theme pass. QA pages and the hidden Header template remain unchanged.
 
 The repeated six-button navigation row is replaced by one Home button per page. Cover supplies the page menu; report tabs provide direct movement between pages where available. Desktop edit mode requires Ctrl+click for buttons. Navigation in the eventual distribution environment still needs review.
 
 ## Typography and color
 
-Use the existing theme's type hierarchy rather than enlarging the page heading:
+Apply the supplied `Mirror Theme v1.0.json` and let the defaults control font families. The supplied file contains only `{"name":"Data Mirror Theme"}`; it does not define custom fonts, colors or sizes. It is an overlay on the existing base theme, not a new typography palette.
 
-| Role | Existing theme setting used |
+The reusable original is preserved byte-for-byte in `themes/Mirror Theme v1.0.json`. A registered report copy lives in `StaticResources/RegisteredResources/Mirror Theme v1.0.json`; its name metadata matches its registered resource identifier. Its styling settings are identical to the supplied file. Both the report theme reference and resource-package entry identify that file.
+
+Removed all 55 explicit font-family overrides from visual definitions, including those introduced on the tiles and notes and one retained Cover text override. Also removed 58 unnecessary font-size overrides from the five working pages. This supersedes the earlier explicit DIN/Segoe UI/Semibold assignments. Header geometry, layout, content, neutral fills and analytical colors remain as before.
+
+| Role | Current formatting |
 |---|---|
-| Body, notes and context values | Segoe UI, 10 points (label class) |
-| Chart and card titles | Inherit title class: DIN, 12 points |
-| Numeric summary figures | DIN, 24 points (callout class) |
-| Methodology section headings | Segoe UI Semibold, 12 points (header class) |
-| Slicer headers and Explorer table formatting | Reference's shared-theme/native defaults, with custom font/color overrides removed |
+| Page header, body text and methodology headings | Inherit the default font and size; bold emphasis is retained where appropriate |
+| Chart/card titles, axes and legends | Inherit the default font and size |
+| Numeric summary figures | Inherit font family; retain the existing 24-point size so figures fit the tiles |
+| Selected-month and latest-loaded-month values | Inherit font family; retain 10-point sizing for compact containers |
+| Selected-month card title | Retain 10-point size so title and range fit together |
+| Slicer headers and Explorer tables | Continue using theme/native defaults |
+
+Default typography can vary by visual role. The supplied file does not request one named font for every role, so this pass does not invent a font definition or alter the base-theme file. Actual results must be checked in Desktop. Native bold text and analytical figure sizes provide hierarchy without adding manual font-family choices.
 
 All numeric cards use the same light neutral fill (`#F5F5F5`) and dark figure color (`#252423`). Filters and charts use white backgrounds. Notes and axes use neutral gray (`#605E5C`). Avoid assigning a different tile color to each statistic.
 

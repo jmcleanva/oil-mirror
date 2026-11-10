@@ -22,8 +22,6 @@
                   {
                     "value": "This is a working build. Source completeness, mapping joins and control totals still require recorded validation. Refresh reruns the saved queries; it does not advance the Jun 2026 cutoff. Latest loaded months are shown below, independent of page selections.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

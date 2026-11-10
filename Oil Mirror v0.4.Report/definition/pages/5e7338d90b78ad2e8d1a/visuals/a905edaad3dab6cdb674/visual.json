@@ -22,8 +22,6 @@
                   {
                     "value": "Sources: eia.gov/opendata/documentation.php",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }
@@ -35,8 +33,6 @@
                   {
                     "value": "EIA export definitions: eia.gov/dnav/pet/TblDefs/pet_move_expcp_tbldef2.asp",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

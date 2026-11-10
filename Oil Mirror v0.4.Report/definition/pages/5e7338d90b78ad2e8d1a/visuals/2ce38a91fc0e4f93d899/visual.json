@@ -22,8 +22,6 @@
                   {
                     "value": "What this Mirror represents, how the figures are calculated, and what they cannot tell us.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

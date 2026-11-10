@@ -22,8 +22,6 @@
                   {
                     "value": "Import grade filters imports only. With a grade selected, exports and net imports are blank.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }
@@ -35,8 +33,6 @@
                   {
                     "value": "Clear the grade slicer or grade-table selection to compare both flows.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

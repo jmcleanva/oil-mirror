@@ -22,8 +22,6 @@
                   {
                     "value": "Explore selected crude trade volumes by geography, district and month.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

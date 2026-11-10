@@ -22,8 +22,6 @@
                   {
                     "value": "EIA API v2: crude-oil-imports (imports) and petroleum/move/expcp (exports, product EPC0). Imports: month × origin × port district × grade. Exports: month × export district × destination. Separate facts share month and geography dimensions.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

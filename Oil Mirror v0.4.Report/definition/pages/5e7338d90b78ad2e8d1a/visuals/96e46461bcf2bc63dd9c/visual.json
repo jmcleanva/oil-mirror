@@ -22,8 +22,6 @@
                   {
                     "value": "History and limitations",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
                       "fontWeight": "bold",
                       "color": "#252423"
                     }

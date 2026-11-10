@@ -22,8 +22,6 @@
                   {
                     "value": "Evidence and validation",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
                       "fontWeight": "bold",
                       "color": "#252423"
                     }

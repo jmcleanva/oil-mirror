@@ -22,8 +22,6 @@
                   {
                     "value": "Source MBBL means thousand barrels; displayed million barrels = MBBL ÷ 1,000. Totals sum the selected months. Canada and Gulf Coast shares use the current selection. Top 5 shares use the selected geography set, with stable code tie-breaking.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

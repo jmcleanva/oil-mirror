@@ -14,7 +14,7 @@ For the presentation pass, start with the short [layout review](Presentation_Rev
 
 | Check | What to look for |
 |---|---|
-| Open and layout | No model or visual errors. On all four pages, titles, slicers, figures and footer fit. Check card values do not receive unwanted K/M abbreviations; the displayed unit is million barrels. |
+| Open and layout | No model or visual errors. Confirm the Mirror theme is selected under View → Themes, then check that default-font headings, slicers, figures and footer fit on all four pages. Check card values do not receive unwanted K/M abbreviations; the displayed unit is million barrels. |
 | Navigation | From Cover, visit all five destinations. Use Home on each analytical page and Sources & notes to return to Cover; use the report tabs for direct page movement where available. There should be no repeated navigation row. In Desktop edit mode use Ctrl+click for buttons. |
 | Period | Change the month-start date range. The selected-period label, totals and chronological trend/detail should update. The available calendar remains Jan 2016–Jun 2026; selected bounds do not imply every source has data through the end. |
 | Volume | For a familiar single month, the displayed import/export volumes equal the original MBBL totals divided by 1,000. Net imports = imports minus exports when both are available; a missing flow leaves net imports blank. |

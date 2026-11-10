@@ -22,8 +22,6 @@
                   {
                     "value": "Net imports = imports minus exports; a negative number means net exports. It is not domestic supply, consumption or refinery dependence. No prices, production, domestic routes or causal explanations are added. Blank values need investigation, not automatic conversion to zero.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

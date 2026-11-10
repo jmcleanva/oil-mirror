@@ -22,8 +22,6 @@
                   {
                     "value": "Filters apply locally to each page. The trend uses month-start dates. Rankings show selected volumes; scroll for other geographies. On Trade Explorer, a grade selection hides exports and net imports to avoid comparing a grade subset with all-grade exports.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#252423"
                     }

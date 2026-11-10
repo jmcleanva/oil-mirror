@@ -22,8 +22,6 @@
                   {
                     "value": "Independent personal project using public data. The views and analysis are my own and do not represent my employer.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }
@@ -35,8 +33,6 @@
                   {
                     "value": "Data scope is external crude trade only. Source links and the Desktop validation checklist are included in the repository documentation.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

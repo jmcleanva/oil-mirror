@@ -57,7 +57,7 @@ The earlier mapping/completeness concerns remain recorded validation work. They 
 
 ## Presentation follow-up
 
-The [presentation review](Presentation_Review.md) records current spacing, labels, table formatting and Desktop checks. The [family visual standard](Mirror_Visual_Standard.md) documents the supplied Risk reference and the balance between a consistent header and evolving analytical layouts. The [Overview walkthrough](Overview_Walkthrough.md) explains the existing analytical choices in plain language. This pass changes no measures or source/model definitions.
+The [presentation review](Presentation_Review.md) records current spacing, labels, table formatting and Desktop checks. The [family visual standard](Mirror_Visual_Standard.md) documents the supplied Risk reference and the balance between a consistent header and evolving analytical layouts. The [Overview walkthrough](Overview_Walkthrough.md) explains the existing analytical choices in plain language. The subsequent default-theme pass registers the supplied Mirror theme and clears explicit visual font families and unnecessary local point sizes. Numeric/context-card sizes remain constrained for fit. These presentation passes change no measures or source/model definitions.
 
 ## Primary references
 

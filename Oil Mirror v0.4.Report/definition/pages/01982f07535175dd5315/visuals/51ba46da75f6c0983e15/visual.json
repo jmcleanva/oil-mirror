@@ -22,8 +22,6 @@
                   {
                     "value": "How large are U.S. crude oil trade flows, and how have they changed?",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

@@ -22,8 +22,6 @@
                   {
                     "value": "Where does imported crude come from, where does it enter, and which grades?",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }

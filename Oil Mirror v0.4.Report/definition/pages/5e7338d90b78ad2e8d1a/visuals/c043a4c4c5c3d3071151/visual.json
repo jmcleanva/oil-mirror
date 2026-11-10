@@ -22,8 +22,6 @@
                   {
                     "value": "The question and boundary",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
                       "fontWeight": "bold",
                       "color": "#252423"
                     }

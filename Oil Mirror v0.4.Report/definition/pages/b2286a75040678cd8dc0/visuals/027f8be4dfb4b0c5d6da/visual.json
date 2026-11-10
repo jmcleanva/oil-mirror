@@ -22,8 +22,6 @@
                   {
                     "value": "Where do U.S. crude exports go, and which districts report them?",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
                       "fontWeight": "normal",
                       "color": "#605E5C"
                     }
