@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Months • start / end'"
+                  "Value": "'Months • Start / End'"
                 }
               }
             },

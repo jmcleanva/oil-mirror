@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Foreign geography • origin / destination'"
+                  "Value": "'Foreign Geography • Origin / Destination'"
                 }
               }
             }

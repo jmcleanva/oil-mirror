@@ -29,7 +29,7 @@
               },
               "queryRef": "Dim Crude Grade.Crude Grade",
               "nativeQueryRef": "Crude Grade",
-              "displayName": "Import grade"
+              "displayName": "Import Grade"
             },
             {
               "field": {
@@ -160,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Import grades • million barrels'"
+                  "Value": "'Import Grades • Million Barrels'"
                 }
               }
             },

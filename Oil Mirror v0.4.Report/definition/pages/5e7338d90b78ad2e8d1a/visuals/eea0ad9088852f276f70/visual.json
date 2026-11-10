@@ -185,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest loaded import month'"
+                  "Value": "'Latest Loaded Import Month'"
                 }
               }
             },

@@ -37,6 +37,10 @@ The supplied theme contains a name only and no custom font settings. Its origina
 
 The supplied Exports screenshot showed the month start/end heading smaller than the adjacent destination/district headings. Only the date-header text-size setting is changed on the four pages with date selectors: 12 points, matching the shared theme header class. The visual standard now requires filter headings on the same row to match. No other header or date-input formatting changes are included. Check this comparison in Desktop on all four pages.
 
+## Heading-casing correction
+
+Tile/chart titles, slicer captions, bold page/section headings, table display headers, navigation labels and axis titles now capitalize every word, including connector words such as By and And. Abbreviations retain their existing capitals. Body text and model names are unchanged. Only display-caption capitalization changed; all layout, formatting, calculations and date-heading sizes are preserved. Confirm longer capitalized captions still fit in Desktop.
+
 ## Short Desktop review
 
 - Open the fetched branch. On each analytical page and Sources & notes, confirm Home, compact title and Dataset label match the Risk family reference. Home should return to Cover; Ctrl+click in edit mode.

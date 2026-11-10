@@ -185,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Imports • period total (million barrels)'"
+                  "Value": "'Imports • Period Total (Million Barrels)'"
                 }
               }
             },

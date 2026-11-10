@@ -117,7 +117,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Million barrels'"
+                  "Value": "'Million Barrels'"
                 }
               }
             },
@@ -288,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly exports • selected destination and district'"
+                  "Value": "'Monthly Exports • Selected Destination And District'"
                 }
               }
             },

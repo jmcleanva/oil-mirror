@@ -29,7 +29,7 @@
               },
               "queryRef": "Dim PADD.PADD",
               "nativeQueryRef": "PADD",
-              "displayName": "U.S. district"
+              "displayName": "U.S. District"
             },
             {
               "field": {
@@ -175,7 +175,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'U.S. districts • million barrels'"
+                  "Value": "'U.S. Districts • Million Barrels'"
                 }
               }
             },

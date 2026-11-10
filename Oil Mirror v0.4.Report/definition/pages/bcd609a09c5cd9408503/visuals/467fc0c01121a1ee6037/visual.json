@@ -29,7 +29,7 @@
               },
               "queryRef": "Dim Foreign Geography.Foreign Geography",
               "nativeQueryRef": "Foreign Geography",
-              "displayName": "Foreign geography"
+              "displayName": "Foreign Geography"
             },
             {
               "field": {
@@ -190,7 +190,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Foreign geography • million barrels'"
+                  "Value": "'Foreign Geography • Million Barrels'"
                 }
               }
             },

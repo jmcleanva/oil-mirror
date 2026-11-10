@@ -45,6 +45,12 @@ Explorer tables inherit the same default formatting as the Risk reference, inclu
 
 Date-range headings must use the same size as the other filter headings on that row. The Month Start / End caption must not inherit a smaller compact-date default. On Overview, Imports, Exports and Trade Explorer, the date slicer header is explicitly set to the shared theme header-class size of 12 points using the slicer `header.textSize` property. The date-input values, other headers, font families, colors and layout are unchanged. This is a deliberate size-consistency exception to the general preference for default formatting. Confirm the rendered caption matches adjacent dropdown headings in Desktop.
 
+## Heading capitalization
+
+Use Every-Word Title Casing for tile titles, chart titles, slicer headings, standalone page/section headings, table display headers, navigation labels and axis titles. Capitalize connector words too: By, And, Of and The. Preserve abbreviations and source codes such as U.S., EIA, API, PADD and MBBL.
+
+Examples: `Months • Start / End`; `Net Imports • Period Total (Million Barrels)`; `Import Origins • Ranked By Selected Volume`. This rule applies to display captions only. Keep explanatory sentences, questions, footer/source notes, source-provided category values, model/measure/column identifiers and page-tab identifiers unchanged. No font, size, spacing, color or calculation change accompanies this casing correction.
+
 ## Preserve useful innovations
 
 Keep the tiled grouping, clear units, selected-period labels, explanatory notes, chronological trends, ranked comparisons and Explorer detail. Layouts may differ according to their question. The family standard governs the frame and visual restraint, not a requirement to give every Mirror the same charts.

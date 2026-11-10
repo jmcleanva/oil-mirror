@@ -132,7 +132,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Million barrels'"
+                  "Value": "'Million Barrels'"
                 }
               }
             },
@@ -321,7 +321,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly crude oil trade'"
+                  "Value": "'Monthly Crude Oil Trade'"
                 }
               }
             },

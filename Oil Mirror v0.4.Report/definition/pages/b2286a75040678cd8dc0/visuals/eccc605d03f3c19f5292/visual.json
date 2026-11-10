@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'U.S. reporting district (PADD)'"
+                  "Value": "'U.S. Reporting District (PADD)'"
                 }
               }
             }

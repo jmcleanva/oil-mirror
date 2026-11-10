@@ -109,7 +109,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Million barrels'"
+                  "Value": "'Million Barrels'"
                 }
               }
             },
@@ -270,7 +270,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Entry districts (PADD)'"
+                  "Value": "'Entry Districts (PADD)'"
                 }
               }
             },

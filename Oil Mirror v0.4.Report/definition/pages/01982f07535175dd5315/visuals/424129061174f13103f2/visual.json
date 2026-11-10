@@ -185,7 +185,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected months'"
+                  "Value": "'Selected Months'"
                 }
               }
             }
