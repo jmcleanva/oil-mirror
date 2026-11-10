@@ -4,14 +4,13 @@
   "position": {
     "x": 996,
     "y": 112,
-    "width": 252,
-    "height": 104,
     "z": 13000,
+    "height": 104,
+    "width": 252,
     "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "Dim Crude Grade.Crude Grade",
-              "nativeQueryRef": "Crude Grade"
+              "nativeQueryRef": "Crude Grade",
+              "active": true
             }
           ]
         }
@@ -181,6 +181,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

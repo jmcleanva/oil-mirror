@@ -4,14 +4,13 @@
   "position": {
     "x": 32,
     "y": 654,
-    "width": 760,
-    "height": 168,
     "z": 20000,
+    "height": 168,
+    "width": 760,
     "tabOrder": 20000
   },
   "visual": {
     "visualType": "tableEx",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -94,8 +93,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {
@@ -204,6 +202,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

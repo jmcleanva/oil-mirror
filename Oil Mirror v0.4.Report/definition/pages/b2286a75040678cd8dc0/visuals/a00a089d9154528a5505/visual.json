@@ -4,14 +4,13 @@
   "position": {
     "x": 484,
     "y": 112,
-    "width": 440,
-    "height": 104,
     "z": 11000,
+    "height": 104,
+    "width": 440,
     "tabOrder": 11000
   },
   "visual": {
     "visualType": "slicer",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Values": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "Dim Foreign Geography.Foreign Geography",
-              "nativeQueryRef": "Foreign Geography"
+              "nativeQueryRef": "Foreign Geography",
+              "active": true
             }
           ]
         }
@@ -181,6 +181,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

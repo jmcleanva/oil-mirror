@@ -2,14 +2,14 @@ table _CALCS
 	lineageTag: 8694ad76-7d31-4442-9d7d-8d3d9ed6b566
 
 	measure 'Total Export Volume MBBL' =
-
+			
 			SUM('Fact Crude Exports'[Export Volume MBBL])
 		formatString: #,0
 		displayFolder: Volume Measures
 		lineageTag: 80937c72-ec19-4c2a-95a8-e965318e93af
 
 	measure 'Total Import Volume MBBL' =
-
+			
 			SUM('Fact Crude Imports'[Import Volume MBBL])
 		formatString: #,0
 		displayFolder: Volume Measures
@@ -94,7 +94,7 @@ table _CALCS
 		lineageTag: 2a759149-c9d1-4866-9671-d3ba2d125df3
 
 	measure 'Export Volume Mar 2026' =
-
+			
 			CALCULATE(
 			    [Total Export Volume MBBL],
 			    REMOVEFILTERS('Dim Date'),
@@ -105,7 +105,7 @@ table _CALCS
 		lineageTag: 89da26c7-f5ca-4f9e-9ca5-091bf85e5c3e
 
 	measure 'Export Volume May 2026' =
-
+			
 			CALCULATE(
 			    [Total Export Volume MBBL],
 			    REMOVEFILTERS('Dim Date'),
@@ -116,29 +116,26 @@ table _CALCS
 		lineageTag: 743001e5-895e-4d1e-a1d1-b0035db96b5c
 
 	measure 'Export Change Mar-May 2026' =
-
+			
 			[Export Volume May 2026] - [Export Volume Mar 2026]
 		formatString: #,0
 		displayFolder: Volume Measures
 		lineageTag: 0051095e-26a1-4ae1-b7d3-b0aeb199ce88
 
 	/// Current selection of imported crude, expressed in million barrels; source MBBL is thousand barrels.
-	measure 'Imports (million barrels)' =
-			DIVIDE([Total Import Volume MBBL], 1000)
+	measure 'Imports (million barrels)' = DIVIDE([Total Import Volume MBBL], 1000)
 		formatString: #,0.0
 		displayFolder: Report Volumes
 		lineageTag: 8b65c728-659c-5930-91d5-2d0fcc072121
 
 	/// All-grade exports in million barrels; blank under an import-grade filter because the export source has no grade detail.
-	measure 'Exports (million barrels)' =
-			IF(ISCROSSFILTERED('Dim Crude Grade'), BLANK(), DIVIDE([Total Export Volume MBBL], 1000))
+	measure 'Exports (million barrels)' = IF(ISCROSSFILTERED('Dim Crude Grade'), BLANK(), DIVIDE([Total Export Volume MBBL], 1000))
 		formatString: #,0.0
 		displayFolder: Report Volumes
 		lineageTag: e7ee9519-e034-5849-a560-29eeda39fc2f
 
 	/// Imports minus exports in million barrels; negative means net exports. Blank when either flow is unavailable or a grade is selected; missing values are not assumed zero.
-	measure 'Net Imports (million barrels)' =
-			IF(ISCROSSFILTERED('Dim Crude Grade') || ISBLANK([Total Import Volume MBBL]) || ISBLANK([Total Export Volume MBBL]), BLANK(), [Imports (million barrels)] - [Exports (million barrels)])
+	measure 'Net Imports (million barrels)' = IF(ISCROSSFILTERED('Dim Crude Grade') || ISBLANK([Total Import Volume MBBL]) || ISBLANK([Total Export Volume MBBL]), BLANK(), [Imports (million barrels)] - [Exports (million barrels)])
 		formatString: #,0.0;-#,0.0;0.0
 		displayFolder: Report Volumes
 		lineageTag: acad7110-60d4-58b6-a0d6-51fed4a72b30

@@ -4,14 +4,13 @@
   "position": {
     "x": 32,
     "y": 352,
-    "width": 1216,
-    "height": 234,
     "z": 16000,
+    "height": 234,
+    "width": 1216,
     "tabOrder": 16000
   },
   "visual": {
     "visualType": "lineChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -29,6 +28,7 @@
               },
               "queryRef": "Dim Date.Month Start",
               "nativeQueryRef": "Month Start",
+              "active": true,
               "displayName": "Month"
             }
           ]
@@ -68,8 +68,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -302,6 +301,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

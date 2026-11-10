@@ -4,14 +4,13 @@
   "position": {
     "x": 32,
     "y": 602,
-    "width": 730,
-    "height": 220,
     "z": 17000,
+    "height": 220,
+    "width": 730,
     "tabOrder": 17000
   },
   "visual": {
     "visualType": "clusteredBarChart",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -28,7 +27,8 @@
                 }
               },
               "queryRef": "Dim Foreign Geography.Foreign Geography",
-              "nativeQueryRef": "Foreign Geography"
+              "nativeQueryRef": "Foreign Geography",
+              "active": true
             }
           ]
         },
@@ -67,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -284,6 +283,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
