@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "This is a working build. Source completeness, mapping joins and control totals still require recorded validation. Refresh reruns the saved queries; it does not advance the Jun 2026 cutoff. Latest loaded months are shown below, independent of page selections.",
+                    "value": "v1.0 release candidate: final refresh, model audit and Desktop acceptance are pending. Refresh checks source row counts and fact integrity; it does not advance the Jun 2026 cutoff. Latest loaded months below describe coverage, not refresh time.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "color": "#252423"

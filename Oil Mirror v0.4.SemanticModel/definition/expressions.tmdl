@@ -38,11 +38,16 @@ expression stg_CrudeImports =
 		    Pages =
 		        List.Transform(
 		            Offsets,
-		            each GetPage(_)[response][data]
+		            each if _ = 0 then FirstResponse[response][data] else GetPage(_)[response][data]
 		        ),
 		
 		    CombinedData =
-		        List.Combine(Pages),
+		        let
+			            Received = List.Combine(Pages),
+			            ReceivedRows = List.Count(Received)
+			        in
+			            if TotalRows > 0 and ReceivedRows = TotalRows then Received
+			            else error Error.Record("OilMirror.SourceCompleteness", "API row count does not match the expected nonempty extract. Refresh stopped.", [Expected = TotalRows, Received = ReceivedRows]),
 		
 		    Fields = {
 		        "period",
@@ -134,11 +139,16 @@ expression stg_CrudeExports =
 		    Pages =
 		        List.Transform(
 		            Offsets,
-		            each GetPage(_)[response][data]
+		            each if _ = 0 then FirstResponse[response][data] else GetPage(_)[response][data]
 		        ),
 		
 		    CombinedData =
-		        List.Combine(Pages),
+		        let
+			            Received = List.Combine(Pages),
+			            ReceivedRows = List.Count(Received)
+			        in
+			            if TotalRows > 0 and ReceivedRows = TotalRows then Received
+			            else error Error.Record("OilMirror.SourceCompleteness", "API row count does not match the expected nonempty extract. Refresh stopped.", [Expected = TotalRows, Received = ReceivedRows]),
 		
 		    Fields = {
 		        "period",

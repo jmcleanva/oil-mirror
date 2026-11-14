@@ -41,3 +41,46 @@ References are EIA's monthly thousand-barrel series, release dated 2026-10-30:
 The user approved the report's visual appearance after the default-theme update. This approval does not close analytical acceptance.
 
 Still open: exact national totals, additional historical months, geography/district filter cases, share denominators, grade suppression, missing values, received API rows versus reported totals, mapping uniqueness and volume/count preservation through joins. Use the [Desktop checklist](Desktop_Validation.md) to record the remaining cases. PR #1 remains draft and must not be merged before joint review.
+
+
+## Nov 14 Imports checks and release-candidate preparation
+
+Evidence: user-supplied Imports screenshots; date bounds both May 1, 2026, district/grade All. Source branch head before candidate preparation: `5add2d796626db6b98e8308b6bfb05a0bb3f8a8e`.
+
+| Origin selection | Imports, million barrels | Canada share | Top 5 share | Conclusion |
+|---|---:|---:|---:|---|
+| Canada | 120.4 | 100.0% | 100.0% | Single-member behavior matches contract |
+| All | 184.6 | 65.2% | 84.9% | Canada ratio matches at displayed precision; Top 5 exact calculation not independently verified |
+| Mexico | 8.6 | 0.0% | 100.0% | Excluded-Canada and one-member Top 5 behavior match contract |
+
+Canada + Mexico was not tested in the screenshots. It is covered by the new runtime audit; no pass is claimed yet. Earlier May 2016 and multi-year screenshots were setup states, not May 2026 validation evidence.
+
+John widened district/grade charts, narrowed origins, and widened the district slicer. The resulting screenshot shows full category labels and slicer heading. He committed and pushed these edits; candidate preparation preserves all visual positions/dimensions.
+
+### Candidate status
+
+Prepared v1.0-rc1 documentation, fail-fast refresh checks and `tools/Release_Audit.dax` (47 read-only loaded-model checks). The candidate retains the four pages, sources, historical window, relationships, measure definitions and user layout. QA tabs are hidden in reading view; Cover is the active landing page.
+
+The audit's eight national controls were checked on the EIA monthly tables (2026-10-30 release) on 2026-11-14:
+
+| Month | Imports, thousand barrels | Exports, thousand barrels |
+|---|---:|---:|
+| 2016-01 | 236065 | 15176 |
+| 2020-04 | 165586 | 86479 |
+| 2026-05 | 184550 | 177579 |
+| 2026-06 | 181311 | 142049 |
+
+References: [MCRIMUS1](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRIMUS1&f=M), [MCREXUS1](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCREXUS1&f=M). Retrieved references are audit inputs, not observed loaded-model results.
+
+**Open acceptance:** new refresh guard execution, all 47 DAX checks, source member/unit review, brief navigation/grade interaction review, final PBIX/screenshots and actual refresh timestamp. The candidate is not release-ready until this evidence is recorded. PR remains draft and unmerged. The [consolidated checklist](Release_Candidate.md) supersedes the earlier manual-by-manual workflow.
+
+
+### Candidate static verification
+
+- 122 report JSON documents passed their declared Microsoft schemas (nine schema documents).
+- Project validator passed: 12 pages, 107 visual containers, 11 valid navigation targets, 15 measures; field bindings, role mappings, bounds, non-overlap and source-window checks.
+- All 21 extracted Power Query M expressions/partitions parsed with Microsoft's `@microsoft/powerquery-parser`. Parsing is not refresh execution.
+- All 107 visual positions and sizes and all measure bytes match the Nov 14 starting commit. Relationships, dimension definitions, datasets and date boundaries are unchanged.
+- The new audit contains 47 checks. Delimiter inspection passed; DAX engine execution remains pending in Desktop.
+
+No runtime results are recorded for the new refresh guards or audit. These are prepared checks, not completed checks.

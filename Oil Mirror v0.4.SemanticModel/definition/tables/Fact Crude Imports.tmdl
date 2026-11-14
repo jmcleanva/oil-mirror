@@ -78,9 +78,30 @@ table 'Fact Crude Imports'
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"period", "Month"}, {"originId", "Import Country Key"}, {"destinationId", "PADD Key"}, {"gradeId", "Crude Grade Key"}, {"quantity", "Import Volume MBBL"}}),
 				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns", {"Import Country Key"}, #"Dim Country - Imports TEMP", {"Import Country Key"}, "Dim Country - Imports TEMP", JoinKind.LeftOuter),
 				    #"Expanded Dim Country - Imports TEMP" = Table.ExpandTableColumn(#"Merged Queries", "Dim Country - Imports TEMP", {"ISO3"}, {"ISO3"}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Dim Country - Imports TEMP",{{"ISO3", "Foreign Geography Key"}})
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Dim Country - Imports TEMP",{{"ISO3", "Foreign Geography Key"}}),
+				    #"Release Integrity Check" =
+				        let
+				            Result = #"Renamed Columns1",
+				            Keys = {"Month", "Import Country Key", "PADD Key", "Crude Grade Key"},
+				            Rows = Table.RowCount(Result),
+				            UniqueRows = Table.RowCount(Table.Distinct(Table.SelectColumns(Result, Keys))),
+				            GeographyKeys = List.Buffer(#"Dim Foreign Geography"[Foreign Geography Key]),
+				            DistrictKeys = List.Buffer(#"Dim PADD"[PADD Key]),
+				            MonthKeys = List.Buffer(#"Dim Date"[Month]),
+				            BadKeys = Table.SelectRows(Result, each
+				                [Foreign Geography Key] = null or [PADD Key] = null or [Crude Grade Key] = null
+				                or not List.Contains(GeographyKeys, [Foreign Geography Key])
+				                or not List.Contains(DistrictKeys, [PADD Key])
+				                or not List.Contains(MonthKeys, [Month])
+				                or not List.Contains(#"Dim Crude Grade"[Crude Grade Key], [Crude Grade Key])),
+				            Preserved = Rows = Table.RowCount(stg_CrudeImports)
+				                and List.Sum(Result[Import Volume MBBL]) = List.Sum(stg_CrudeImports[quantity]),
+				            MissingVolumes = List.NonNullCount(Result[Import Volume MBBL]) <> Rows
+				        in
+				            if Preserved and Rows = UniqueRows and Table.IsEmpty(BadKeys) and not MissingVolumes then Result
+				            else error Error.Record("OilMirror.FactIntegrity", "Fact Crude Imports: duplicate grain, missing value, unresolved key or mapping join changed rows/volume. Refresh stopped.", [Rows = Rows, UniqueRows = UniqueRows, InvalidKeys = Table.RowCount(BadKeys), RowsAndVolumePreserved = Preserved, MissingVolumes = MissingVolumes])
 				in
-				    #"Renamed Columns1"
+				    #"Release Integrity Check"
 
 	annotation PBI_NavigationStepName = Navigation
 

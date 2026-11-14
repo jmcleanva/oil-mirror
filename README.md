@@ -1,24 +1,16 @@
-# Oil Mirror
+# Oil Mirror — U.S. Crude Oil Trade
 
-A Power BI project exploring U.S. crude oil imports and exports using public data from the U.S. Energy Information Administration (EIA).
+A monthly analytical reference showing where foreign crude entering the United States comes from, where U.S. crude exports go, and how those flows change over time. Built in Power BI from public U.S. Energy Information Administration data.
 
-## Working version
+**Status: v1.0 release candidate 1, awaiting final Desktop acceptance.** Four analytical pages: Overview, Imports, Exports and Trade Explorer. Fixed observation window: Jan 2016–Jun 2026. Sources & Notes explains definitions and limitations; internal QA pages are hidden in reading view.
 
-The initial project baseline is v0.4. Open `Oil Mirror v0.4.pbip` in Power BI Desktop. Keep the `.Report` and `.SemanticModel` folders beside it.
+Open `Oil Mirror v0.4.pbip` with its `.Report` and `.SemanticModel` folders beside it. The existing filename is retained for compatibility. Local data caches, personal settings and credentials are excluded. Configure your own EIA Web API key when required.
 
-Project definitions use PBIR for the report and TMDL for the semantic model. Refresh data and validate report behavior in Power BI Desktop after applying changes.
+- [Finish the candidate: one consolidated acceptance session](docs/Release_Candidate.md)
+- [Sources, methodology, dictionary, model diagram and refresh](docs/Source_And_Model.md)
+- [Design and measure contracts](docs/Four_Page_Design.md)
+- [Validation evidence and remaining gates](docs/Validation_Log.md)
+- [Understanding Overview](docs/Overview_Walkthrough.md)
+- [Mirror visual standard](docs/Mirror_Visual_Standard.md)
 
-Power BI local cache and personal editor settings are excluded from source control. Data-source credentials must be configured locally when required.
-
-
-## Four-page proposal
-
-The `build/four-page-working-report` branch develops Overview, Imports, Exports and Trade Explorer, with repaired navigation and oil-specific Sources & notes. It retains the Jan 2016–Jun 2026 scope and existing source datasets. It is a working build awaiting Desktop validation and joint review before merge.
-
-- [Design choices and measure filter contracts](docs/Four_Page_Design.md)
-- [Desktop validation checklist and branch instructions](docs/Desktop_Validation.md)
-- [Plain-language Overview walkthrough](docs/Overview_Walkthrough.md)
-- [Presentation review and remaining Desktop checks](docs/Presentation_Review.md)
-- [Mirror family header, typography and color standard](docs/Mirror_Visual_Standard.md)
-
-Run `python tools/validate_project.py` for structural checks. To verify that source and structural model definitions remain unchanged, add `--baseline <baseline-commit-or-ref>`. This does not run DAX, refresh data or render visuals.
+`python tools/validate_project.py` checks project structure. `tools/Release_Audit.dax` runs 47 checks against the loaded model in Desktop DAX Query View. Static checks do not execute M/DAX or render Power BI visuals. No merge, publication or final release is implied by candidate preparation.

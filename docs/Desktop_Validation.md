@@ -1,5 +1,7 @@
 # Four-page working build — Desktop checklist
 
+**Current acceptance route:** use [Release_Candidate.md](Release_Candidate.md). It consolidates the remaining work into one refresh, one model-audit run and a short visual review. The detailed cases below remain reference material; there is no need to repeat checks already evidenced in the validation log.
+
 This branch is an implementation for review, not a completed release. Do not merge until the checks below have been reviewed together.
 
 ## Open the proposed version

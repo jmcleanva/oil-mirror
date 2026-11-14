@@ -84,9 +84,29 @@ table 'Fact Crude Exports'
 				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Export Country Code", type text}, {"Foreign Geography Key", type text}}),
 				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"period", "Export PADD Code", "PADD Key", "Export Country Code", "Foreign Geography Key", "value"}),
 				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Other Columns",{{"period", "Month"}, {"value", "Export Volume MBBL"}}),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Export PADD Code", type text}, {"PADD Key", type text}})
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Export PADD Code", type text}, {"PADD Key", type text}}),
+				    #"Release Integrity Check" =
+				        let
+				            Result = #"Changed Type1",
+				            Keys = {"Month", "Export PADD Code", "Export Country Code"},
+				            Rows = Table.RowCount(Result),
+				            UniqueRows = Table.RowCount(Table.Distinct(Table.SelectColumns(Result, Keys))),
+				            GeographyKeys = List.Buffer(#"Dim Foreign Geography"[Foreign Geography Key]),
+				            DistrictKeys = List.Buffer(#"Dim PADD"[PADD Key]),
+				            MonthKeys = List.Buffer(#"Dim Date"[Month]),
+				            BadKeys = Table.SelectRows(Result, each
+				                [Foreign Geography Key] = null or [PADD Key] = null
+				                or not List.Contains(GeographyKeys, [Foreign Geography Key])
+				                or not List.Contains(DistrictKeys, [PADD Key])
+				                or not List.Contains(MonthKeys, [Month])),
+				            Preserved = Rows = Table.RowCount(stg_CrudeExports)
+				                and List.Sum(Result[Export Volume MBBL]) = List.Sum(stg_CrudeExports[value]),
+				            MissingVolumes = List.NonNullCount(Result[Export Volume MBBL]) <> Rows
+				        in
+				            if Preserved and Rows = UniqueRows and Table.IsEmpty(BadKeys) and not MissingVolumes then Result
+				            else error Error.Record("OilMirror.FactIntegrity", "Fact Crude Exports: duplicate grain, missing value, unresolved key or mapping join changed rows/volume. Refresh stopped.", [Rows = Rows, UniqueRows = UniqueRows, InvalidKeys = Table.RowCount(BadKeys), RowsAndVolumePreserved = Preserved, MissingVolumes = MissingVolumes])
 				in
-				    #"Changed Type1"
+				    #"Release Integrity Check"
 
 	annotation PBI_NavigationStepName = Navigation
 
