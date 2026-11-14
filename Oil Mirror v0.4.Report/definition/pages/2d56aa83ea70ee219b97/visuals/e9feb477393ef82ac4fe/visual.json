@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "e9feb477393ef82ac4fe",
   "position": {
-    "x": 620,
-    "y": 602,
+    "x": 477.20403022670024,
+    "y": 601.88916876574308,
     "z": 19000,
-    "height": 220,
-    "width": 304,
+    "height": 219.89924433249371,
+    "width": 446.59949622166243,
     "tabOrder": 19000
   },
   "visual": {
@@ -89,6 +89,13 @@
                       "Value": "'#605E5C'"
                     }
                   }
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
                 }
               }
             }
