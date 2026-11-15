@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "v1.0 release candidate: final refresh, model audit and Desktop acceptance are pending. Refresh checks source row counts and fact integrity; it does not advance the Jun 2026 cutoff. Latest loaded months below describe coverage, not refresh time.",
+                    "value": "v1.0 release candidate: final refresh, model audit and Desktop acceptance are pending. Source completeness and mapping validation remain open. Refresh retains the Jun 2026 cutoff. Latest loaded months below describe coverage, not refresh time.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "color": "#252423"

@@ -54,7 +54,7 @@ Report million-barrel measures divide source thousand barrels by 1,000. Period t
 
 1. Keep the PBIP entry point and its two folders together. Open in Power BI Desktop with PBIP/PBIR support.
 2. Configure `https://api.eia.gov` with Web API credentials when prompted; use your own EIA key. Queries use `ApiKeyName = "api_key"`; do not hard-code keys or commit credentials.
-3. Refresh. Source counts must match the reported nonempty extracts. Both fact outputs must preserve staged row counts and volumes, contain unique grain and have valid dimension keys and nonmissing volumes. A guard error needs investigation rather than dismissal.
+3. Refresh using the restored pre-candidate definitions. Embedded guards were rolled back after a Desktop Formula.Firewall failure. Received API counts versus reported totals and mapping row/volume preservation remain separate source-QA checks; successful refresh alone does not prove these.
 4. Run `tools/Release_Audit.dax` against the refreshed model. Record the actual refresh time and results in the validation log. Latest Loaded Month cards show observation coverage, not refresh time.
 5. Save and reopen to check the project. Only after acceptance export the final PBIX and capture report screenshots.
 
@@ -62,6 +62,6 @@ Refreshing **does not advance** the fixed June 2026 end date. Historical expansi
 
 ## Limitations and maintenance
 
-The first release represents external crude trade. It excludes domestic production, refinery processing, internal movements, prices and causal explanations. Import port districts and export districts describe different reporting roles. Net trade is not domestic crude supply. Selected date bounds do not prove source completeness. Detail sums and separately published totals may differ through rounding/revisions. Source name changes can invalidate mapping assumptions; the new guards stop on unresolved or multiplying joins. Guards are executable safeguards, not evidence that this candidate's refresh has already passed.
+The first release represents external crude trade. It excludes domestic production, refinery processing, internal movements, prices and causal explanations. Import port districts and export districts describe different reporting roles. Net trade is not domestic crude supply. Selected date bounds do not prove source completeness. Detail sums and separately published totals may differ through rounding/revisions. Source name changes can invalidate mapping assumptions; the separate audit checks loaded-model keys and grain. API completeness and pre/post-mapping preservation still need source-QA evidence. The initial candidate's refresh guards were rolled back after a Formula.Firewall failure.
 
-The same monthly dimension, separate-fact/shared-dimension model, explicit unit conversions, selection-aware share measures, import-only grade safeguard and row-preserving join checks are reusable Mirror patterns.
+The same monthly dimension, separate-fact/shared-dimension model, explicit unit conversions, selection-aware share measures, import-only grade safeguard and explicit mapping-preservation validation are reusable Mirror patterns.

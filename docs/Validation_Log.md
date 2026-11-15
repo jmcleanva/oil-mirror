@@ -1,5 +1,14 @@
 # Oil Mirror working-build validation log
 
+## Current status — refresh regression correction
+
+The user attempted to refresh candidate `32a5d13` and reported Formula.Firewall errors in both production staging queries, cascading to Imports, Exports, Grade, PADD and Geography. Syntax parsing did not detect this runtime dependency failure.
+
+Correction: restore `expressions.tmdl` and both fact-table definitions byte-for-byte from the previously working commit `5add2d796626db6b98e8308b6bfb05a0bb3f8a8e`. This removes the embedded guards and first-response reuse. Layout, measures, audit query and other candidate materials are preserved. No privacy settings were changed.
+
+The initial candidate's guard claims below are historical, superseded by this correction. Received API completeness and pre/post-mapping row/volume checks are still open; the DAX audit cannot prove them. A successful Desktop refresh of the correction has not yet been observed. Keep the PR draft and unmerged.
+
+
 ## May 2026 national headline check
 
 Recorded 2026-11-09. Evidence: user-supplied Desktop screenshot with both month-start date inputs set to 2026-05-01, selected-month label May 2026–May 2026, foreign geography All and U.S. reporting district All. No point/bar selection is visibly highlighted. The working branch at recording is `d3510a3c81f054a649b68cb585d2101dd01fd982`; the screenshot itself does not expose a commit identifier.

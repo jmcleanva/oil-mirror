@@ -7,28 +7,27 @@ Oil Mirror answers: where does foreign crude entering the United States come fro
 ## Changes in this candidate
 
 - Preserve John's Nov 14 chart widths and district-slicer spacing exactly.
-- Reuse each initial API response and stop refresh if the received row count differs from the reported nonempty total. This applies to the two production staging queries; diagnostic latest-month queries remain separate.
-- Stop each fact refresh on duplicate source grain, missing volumes, unresolved dimension keys, or mapping joins that change row counts or total volume. These checks report problems; they do not deduplicate, discard or invent records.
+- Restore the three pre-candidate refresh definitions after Desktop reported a Formula.Firewall failure. Embedded refresh guards and first-response reuse were removed. Completeness and mapping preservation remain explicit acceptance work; the separate DAX audit is retained.
 - Hide five internal QA pages in reading view and open on Cover. All remain available for development; the analytical page count is unchanged.
 - Provide one read-only DAX audit with 47 checks against the loaded model, replacing most repetitive filter exercises.
 - Consolidate source/methodology, field definitions, refresh instructions, evidence and final acceptance steps.
 
-Report measures, relationships, source routes, date window and project-created mappings are unchanged. Ingestion now explicitly rejects invalid results. Existing screenshots validate the earlier loaded model, not these newly introduced refresh checks.
+Report measures, relationships, source routes, date window and project-created mappings are unchanged. Production ingestion again matches the previously working user commit `5add2d7`. Existing screenshots do not establish source completeness or mapping preservation.
 
 ## Final acceptance — one session
 
-1. **Retrieve and refresh.** With Desktop closed and local changes preserved, fetch/pull `build/four-page-working-report`. Open the same PBIP and choose Refresh. A successful old cache load does not test the new guards. Record refresh completion time and any error in [Validation_Log.md](Validation_Log.md).
+1. **Retrieve and refresh.** With Desktop closed and local changes preserved, fetch/pull `build/four-page-working-report`. Open the same PBIP and choose Refresh. A successful old cache load does not prove refresh. This correction must refresh successfully before running the audit. Record refresh completion time and any error in [Validation_Log.md](Validation_Log.md).
 2. **Run the model audit once.** Open `tools/Release_Audit.dax`, copy its contents into a new tab in Desktop's DAX Query View and select Run. Do not select Update model. Save/export the output for review. All 47 rows should be PASS; any REVIEW or execution error remains unresolved. Report page slicers do not affect this query. Controls use exact thousand-barrel integers, not rounded cards. Source revisions or rounding differences require explanation; they are not silently accepted.
 3. **Check the report once.** Visit Cover's five destinations and Home links. On Exports, try PADD 3 and another district. On Explorer, select Heavy Sour: exports/net should blank; clear the selection and confirm they return. Check each page for visual errors, clipped labels and usable tables. These few interactions test the renderer; the audit checks the model calculations.
 4. **Finish the package.** Clear temporary chart/slicer selections, return to Cover, save, and create the final PBIX and representative screenshots in Desktop. Record audit/refresh evidence and accepted limitations. Then assign final v1.0 release status. Merge, tag, GitHub release and publication are a separate handoff and are not authorized by this checklist.
 
-We have no Power BI/DAX/M execution engine in the review environment. Static checks and syntax parsing cannot close the runtime gate. A final PBIX, new refreshed data snapshot, audit output and final screenshots must come from Desktop; none have been fabricated.
+We have no Power BI/DAX/M execution engine in the review environment. Static checks and syntax parsing cannot close the runtime gate. The first candidate failed Desktop refresh with Formula.Firewall; this correction rolls back its refresh-definition changes and requires a retry. A final PBIX, new refreshed data snapshot, audit output and final screenshots must come from Desktop; none have been fabricated.
 
 ## Remaining source interpretation checks
 
-The extraction filters country origins / port districts for imports and crude EPC0 / MBBL for exports. Export staging excludes destination-total suffix `-Z00`. The existing mapping logic derives export districts from duoarea codes. Validate actual source process/district/destination members and import unit/grade members during final refresh. The guards detect unmapped keys and missing/duplicated rows, not every semantic source-code change. The eight historical controls and unique grain checks help expose unintended aggregate rows; they do not prove every historical observation independently.
+The extraction filters country origins / port districts for imports and crude EPC0 / MBBL for exports. Export staging excludes destination-total suffix `-Z00`. The existing mapping logic derives export districts from duoarea codes. Validate actual source process/district/destination members and import unit/grade members during final refresh. The separate loaded-model audit detects unmapped keys and duplicate grain, but does not compare received API counts or pre/post-join counts/volumes. Those source-completeness checks remain open. The eight historical controls and unique grain checks help expose unintended aggregate rows; they do not prove every historical observation independently.
 
-Strict missing-value checks intentionally stop if EIA supplies null quantities. Such a result requires investigation of source suppression/missing-value rules, not replacement with zero. National detail sums may differ from independently rounded/revised control series; record and explain any discrepancy before acceptance.
+The audit flags missing quantities for investigation of source suppression/missing-value rules, not replacement with zero. National detail sums may differ from independently rounded/revised control series; record and explain any discrepancy before acceptance.
 
 ## Release package index
 
