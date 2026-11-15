@@ -1,5 +1,22 @@
 # Oil Mirror working-build validation log
 
+## First full Desktop audit — observed results and source reconciliation
+
+User supplied all 47 result rows after the refresh rollback: **42 PASS, 5 REVIEW**. This is actual Desktop DAX execution evidence, not a static prediction. All 126-month coverage checks, dimension keys, fact grains, missing/negative values, relationship keys, named shares, Top 5 calculations, multi-country selection and grade-suppression cases passed. Page interaction/navigation acceptance remains distinct.
+
+| Check | Loaded model, MBBL | National reference, MBBL | Difference |
+|---|---:|---:|---:|
+| 2020-04 exports | 86478 | 86479 | -1 |
+| 2020-04 imports | 166309 | 165586 | +723 |
+| 2026-05 exports | 177580 | 177579 | +1 |
+| 2026-06 exports | 142052 | 142049 | +3 |
+| 2026-06 imports | 181163 | 181311 | -148 |
+
+See [Source_Reconciliation.md](Source_Reconciliation.md) for independent API and company-file checks. The April import gap is a confirmed scope defect: a Colombia -> PP_6 (territories) record of 723 MBBL was included, while U.S. totals exclude territory districts. The correction retains only PP_1–PP_5 in production import staging. It changes neither extraction pagination/Web.Contents nor fact joins, measures, layouts, dates or source credentials.
+
+The correction has **not yet been refreshed in Desktop**. Expected April imports after correction: 165586 MBBL. Do not record 43 passes until observed. The other four national comparisons remain nonidentical and are retained visibly, with source reconciliation notes rather than enlarged pass tolerances or altered expected values. Final release acceptance remains pending.
+
+
 ## Current status — refresh regression correction
 
 The user attempted to refresh candidate `32a5d13` and reported Formula.Firewall errors in both production staging queries, cascading to Imports, Exports, Grade, PADD and Geography. Syntax parsing did not detect this runtime dependency failure.

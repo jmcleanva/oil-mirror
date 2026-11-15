@@ -4,7 +4,7 @@
 
 | Source | Access and selection | Role and limitation |
 |---|---|---|
-| U.S. Energy Information Administration, crude-oil imports | `https://api.eia.gov/v2/crude-oil-imports/data/`; monthly; quantity; originType CTY; destinationType PP; Jan 2016–Jun 2026 | Import origin × port district × grade. The port district is where crude enters, not its final refinery. |
+| U.S. Energy Information Administration, crude-oil imports | `https://api.eia.gov/v2/crude-oil-imports/data/`; monthly; quantity; originType CTY; destinationType PP; retain port keys PP_1–PP_5; Jan 2016–Jun 2026 | Import origin × port district × grade. The port district is where crude enters, not its final refinery. |
 | EIA, crude exports by destination | `https://api.eia.gov/v2/petroleum/move/expcp/data/`; monthly; product EPC0; Jan 2016–Jun 2026; retain MBBL; remove duoarea ending -Z00 | Export district × destination. Export-grade detail is unavailable. Destination classes can include territories. |
 | EIA metadata facets | `crude-oil-imports/facet/originId/`; `petroleum/move/expcp/facet/duoarea/` | Diagnostic metadata helpers; semantic mappings are derived from the staged data and embedded maps. |
 | Project-created geography maps | Embedded `MAP - Country ISO3` and `MAP - Export Country Exceptions` | Curated bridges to a shared key. Names and exceptions need maintenance when EIA categories change. ISO3 is a project harmonization, not an EIA source field. |
@@ -20,6 +20,10 @@ Primary references:
 - [EIA copyright and reuse policy](https://www.eia.gov/about/copyrights_reuse.php)
 
 Attribution for the audit references: Source: U.S. Energy Information Administration (EIA), monthly crude-oil trade data, release October 30, 2026. Record the actual data release used for the final refresh separately. Transformations, harmonized labels, measures and presentation are project-created; EIA does not endorse this project. Check reuse terms for any separately supplied non-EIA imagery before distribution. API keys and local caches are not release materials.
+
+## Geographic scope and cross-source comparisons
+
+U.S. reporting geography means the 50 states and District of Columbia (PADDs 1–5). Territory port districts PP_6/PP_7 are excluded from import staging. Territories may remain foreign counterpart destinations under EIA export definitions. EIA company-level import records exclude some estimates included in national aggregates; independently rounded export components can differ from national totals. See [Source_Reconciliation.md](Source_Reconciliation.md) for observed differences and evidence. Do not force the detailed facts to equal national controls by adding unallocated barrels or changing expected reference values.
 
 ## Layers and grain
 
