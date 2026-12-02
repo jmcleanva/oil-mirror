@@ -1,5 +1,27 @@
 # Oil Mirror working-build validation log
 
+## Corrected-scope Desktop audit — confirmed
+
+The user reported successful Refresh, then ran the saved Query 1 in DAX Query View and supplied all 47 result rows. **43 PASS, four REVIEW.** This supersedes the earlier unconfirmed prediction for April 2020.
+
+- April 2020 imports: actual **165586**, expected **165586**, PASS. The territory-entry scope correction is confirmed in the loaded model.
+- All dimension key, fact grain, 126-month coverage, missing/negative-volume, relationship-key, empty-selection, share, multi-country and grade-suppression checks passed.
+- No new REVIEW rows or audit execution errors were reported.
+
+The unchanged nonidentical national comparisons remain:
+
+| Check | Actual MBBL | National reference MBBL | Difference |
+|---|---:|---:|---:|
+| 2020-04 exports | 86478 | 86479 | -1 |
+| 2026-05 exports | 177580 | 177579 | +1 |
+| 2026-06 exports | 142052 | 142049 | +3 |
+| 2026-06 imports | 181163 | 181311 | -148 |
+
+These are the four documented cross-source comparisons in [Source_Reconciliation.md](Source_Reconciliation.md), not exact-equality passes. No reference or tolerance was altered. User-visible rendering/navigation/grade interactions, full-window source-completeness limitations and final release packaging remain separate from this successful loaded-model audit.
+
+This entry records the user's pasted results; it does not infer an exact local commit identifier or refresh timestamp that the user did not provide. PR remains unmerged.
+
+
 ## First full Desktop audit — observed results and source reconciliation
 
 User supplied all 47 result rows after the refresh rollback: **42 PASS, 5 REVIEW**. This is actual Desktop DAX execution evidence, not a static prediction. All 126-month coverage checks, dimension keys, fact grains, missing/negative values, relationship keys, named shares, Top 5 calculations, multi-country selection and grade-suppression cases passed. Page interaction/navigation acceptance remains distinct.
