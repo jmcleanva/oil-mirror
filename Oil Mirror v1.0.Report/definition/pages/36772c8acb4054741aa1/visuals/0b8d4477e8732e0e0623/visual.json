@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "0b8d4477e8732e0e0623",
+  "position": {
+    "x": 232.60112026018948,
+    "y": 35.947445858392918,
+    "z": 0,
+    "height": 224.1428977052735,
+    "width": 839.4785885754111,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim PADD"
+                    }
+                  },
+                  "Property": "PADD"
+                }
+              },
+              "queryRef": "Dim PADD.PADD",
+              "nativeQueryRef": "PADD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_CALCS"
+                    }
+                  },
+                  "Property": "Total Import Volume MBBL"
+                }
+              },
+              "queryRef": "Fact Crude Imports.Total Import Volume MBBL",
+              "nativeQueryRef": "Total Import Volume MBBL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_CALCS"
+                    }
+                  },
+                  "Property": "Total Export Volume MBBL"
+                }
+              },
+              "queryRef": "Fact Crude Exports.Total Export Volume MBBL",
+              "nativeQueryRef": "Total Export Volume MBBL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

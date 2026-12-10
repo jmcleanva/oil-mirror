@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "7bf3bf28dc8d652e0bb9",
+  "position": {
+    "x": 32,
+    "y": 838,
+    "width": 1216,
+    "height": 44,
+    "z": 19000,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Geography = import origin / export destination. Net imports = imports minus exports; this is a trade balance.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "EIA public data • Jan 2016–Jun 2026 window • Volumes: million barrels = source MBBL ÷ 1,000. Totals sum selected months.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

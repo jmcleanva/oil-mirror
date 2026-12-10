@@ -1,0 +1,94 @@
+table 'Fact Crude Exports'
+	lineageTag: eea962b1-41d2-4e04-8004-969eeb5ea9f0
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: 48b8917a-e9ec-47ec-a2aa-3eda6622863e
+		summarizeBy: none
+		sourceColumn: Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Export PADD Code'
+		dataType: string
+		isHidden
+		lineageTag: 46999a4b-7857-43da-b186-129dca8a230e
+		summarizeBy: none
+		sourceColumn: Export PADD Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PADD Key'
+		dataType: string
+		isHidden
+		lineageTag: 72201096-4da5-4a1f-85f0-99632045a8c1
+		summarizeBy: none
+		sourceColumn: PADD Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Export Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 0ee7354a-b0ae-4d92-a32e-52604b18884f
+		summarizeBy: none
+		sourceColumn: Export Country Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Foreign Geography Key'
+		dataType: string
+		isHidden
+		lineageTag: b5d6cb22-50e9-4472-80ab-9b2298ca2828
+		summarizeBy: none
+		sourceColumn: Foreign Geography Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Export Volume MBBL'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a55ad35f-4451-4996-a08c-2267fa48bd41
+		summarizeBy: sum
+		sourceColumn: Export Volume MBBL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Crude Exports' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    Source = stg_CrudeExports,
+				    #"Added Custom" = Table.AddColumn(Source, "PADD Key", each Text.BeforeDelimiter([duoarea], "-")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Custom",{{"PADD Key", "Export PADD Code"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "PADD Key", each "PP_" & Text.Middle([Export PADD Code], 1, 1)),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "Export Country Code", each Text.AfterDelimiter([duoarea], "-")),
+				    #"Merged Queries" = Table.NestedJoin(#"Added Custom2", {"Export Country Code"}, #"Dim Country - Exports TEMP", {"Export Country Code"}, "Dim Country - Exports TEMP", JoinKind.LeftOuter),
+				    #"Expanded Dim Country - Exports TEMP" = Table.ExpandTableColumn(#"Merged Queries", "Dim Country - Exports TEMP", {"Country ISO3"}, {"Country ISO3"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Dim Country - Exports TEMP",{{"Country ISO3", "Foreign Geography Key"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Export Country Code", type text}, {"Foreign Geography Key", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"period", "Export PADD Code", "PADD Key", "Export Country Code", "Foreign Geography Key", "value"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Other Columns",{{"period", "Month"}, {"value", "Export Volume MBBL"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns2",{{"Export PADD Code", type text}, {"PADD Key", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

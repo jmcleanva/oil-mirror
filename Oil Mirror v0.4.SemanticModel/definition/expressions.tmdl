@@ -85,9 +85,11 @@ expression stg_CrudeImports =
 		                {"quantity", Int64.Type},
 		                {"quantity-units", type text}
 		            }
-		        )
+		        ),
+		    #"Kept U.S. Port Districts" =
+		        Table.SelectRows(#"Changed Type", each List.Contains({"PP_1", "PP_2", "PP_3", "PP_4", "PP_5"}, [destinationId]))
 		in
-		    #"Changed Type"
+		    #"Kept U.S. Port Districts"
 	lineageTag: 2babce19-fea4-4727-9500-de34e83f22cc
 	queryGroup: '01 - Staging'
 

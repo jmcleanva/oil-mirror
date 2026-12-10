@@ -1,0 +1,141 @@
+table 'Dim Date'
+	lineageTag: 8591334c-0a33-4114-ab76-3612af005dfb
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 295c4b09-911e-4b07-b24c-42e481834636
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 5c0fcd7c-090b-41f3-bf62-1d1360301bff
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d5b9b3d1-37a0-49a7-9ee1-1812a10cf101
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7f1542c7-9202-4d60-ab8f-e960a4751bda
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: de70a6f4-e34d-4325-b606-ceabd50481d8
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 616669c6-4483-4fc4-b75b-69ea047060e5
+		summarizeBy: none
+		sourceColumn: Year Month
+		sortByColumn: 'Month Start'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Date' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    StartDate = #date(2016, 1, 1),
+				    EndDate = #date(2026, 6, 1),
+				
+				    MonthList =
+				        List.Generate(
+				            () => StartDate,
+				            each _ <= EndDate,
+				            each Date.AddMonths(_, 1)
+				        ),
+				
+				    ToTable =
+				        Table.FromList(
+				            MonthList,
+				            Splitter.SplitByNothing(),
+				            {"Month Start"}
+				        ),
+				
+				    ChangedType =
+				        Table.TransformColumnTypes(
+				            ToTable,
+				            {
+				                {"Month Start", type date}
+				            }
+				        ),
+				
+				    AddedMonthKey =
+				        Table.AddColumn(
+				            ChangedType,
+				            "Month",
+				            each Date.ToText([Month Start], "yyyy-MM"),
+				            type text
+				        ),
+				
+				    AddedYear =
+				        Table.AddColumn(
+				            AddedMonthKey,
+				            "Year",
+				            each Date.Year([Month Start]),
+				            Int64.Type
+				        ),
+				
+				    AddedMonthNumber =
+				        Table.AddColumn(
+				            AddedYear,
+				            "Month Number",
+				            each Date.Month([Month Start]),
+				            Int64.Type
+				        ),
+				
+				    AddedMonthName =
+				        Table.AddColumn(
+				            AddedMonthNumber,
+				            "Month Name",
+				            each Date.ToText([Month Start], "MMMM"),
+				            type text
+				        ),
+				
+				    AddedYearMonth =
+				        Table.AddColumn(
+				            AddedMonthName,
+				            "Year Month",
+				            each Date.ToText([Month Start], "MMM yyyy"),
+				            type text
+				        )
+				in
+				    AddedYearMonth
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

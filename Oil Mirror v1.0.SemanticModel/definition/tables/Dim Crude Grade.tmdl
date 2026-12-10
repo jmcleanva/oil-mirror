@@ -1,0 +1,38 @@
+table 'Dim Crude Grade'
+	lineageTag: a4605e67-3ce6-4431-bb68-5f51b5a2bdeb
+
+	column 'Crude Grade Key'
+		dataType: string
+		isHidden
+		lineageTag: 28385542-48eb-44d6-9e4c-e1a7831b725c
+		summarizeBy: none
+		sourceColumn: Crude Grade Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Crude Grade'
+		dataType: string
+		lineageTag: af3a253b-7880-49a0-8700-ead1aeb2b054
+		summarizeBy: none
+		sourceColumn: Crude Grade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Crude Grade' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    Source = stg_CrudeImports,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"gradeId", "gradeName"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"gradeId", "Crude Grade Key"}, {"gradeName", "Crude Grade"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

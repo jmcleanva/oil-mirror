@@ -1,0 +1,38 @@
+table 'Dim PADD'
+	lineageTag: ca065d17-e650-4998-97b8-433311f515d5
+
+	column 'PADD Key'
+		dataType: string
+		isHidden
+		lineageTag: aabc11cd-b571-48bc-92b0-d40a7ba97d0a
+		summarizeBy: none
+		sourceColumn: PADD Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PADD
+		dataType: string
+		lineageTag: 881362d2-0d54-4a7d-9e94-ca503adc64ad
+		summarizeBy: none
+		sourceColumn: PADD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim PADD' = m
+		mode: import
+		queryGroup: '04 - Semantic Model'
+		source =
+				let
+				    Source = stg_CrudeImports,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"destinationId", "destinationName"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"destinationId", "PADD Key"}, {"destinationName", "PADD"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

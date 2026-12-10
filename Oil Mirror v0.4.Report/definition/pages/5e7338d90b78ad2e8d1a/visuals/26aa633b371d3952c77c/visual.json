@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "26aa633b371d3952c77c",
+  "position": {
+    "x": 32,
+    "y": 290,
+    "width": 594,
+    "height": 104,
+    "z": 15000,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source MBBL means thousand barrels; displayed million barrels = MBBL ÷ 1,000. Totals sum the selected months. Canada and Gulf Coast shares use the current selection. Top 5 shares use the selected geography set, with stable code tie-breaking.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#252423"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

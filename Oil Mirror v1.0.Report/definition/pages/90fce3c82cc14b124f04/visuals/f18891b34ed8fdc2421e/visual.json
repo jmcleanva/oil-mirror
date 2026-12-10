@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "f18891b34ed8fdc2421e",
+  "position": {
+    "x": 0,
+    "y": 15.714285714285715,
+    "z": 1000,
+    "height": 428.57142857142861,
+    "width": 1280,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim Foreign Geography"
+                    }
+                  },
+                  "Property": "Foreign Geography"
+                }
+              },
+              "queryRef": "Dim Foreign Geography.Foreign Geography",
+              "nativeQueryRef": "Foreign Geography"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_CALCS"
+                    }
+                  },
+                  "Property": "Total Import Volume MBBL"
+                }
+              },
+              "queryRef": "Fact Crude Imports.Total Import Volume MBBL",
+              "nativeQueryRef": "Total Import Volume MBBL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_CALCS"
+                    }
+                  },
+                  "Property": "Total Export Volume MBBL"
+                }
+              },
+              "queryRef": "Fact Crude Exports.Total Export Volume MBBL",
+              "nativeQueryRef": "Total Export Volume MBBL"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "360.50006245027816D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim Foreign Geography.Foreign Geography"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

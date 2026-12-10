@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "21ccde3ad8ffad555b6d",
+  "position": {
+    "x": 32,
+    "y": 348,
+    "width": 1216,
+    "height": 44,
+    "z": 17000,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Import grade filters imports only. With a grade selected, exports and net imports are blank.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#252423"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Clear the grade slicer or grade-table selection to compare both flows.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#252423"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
