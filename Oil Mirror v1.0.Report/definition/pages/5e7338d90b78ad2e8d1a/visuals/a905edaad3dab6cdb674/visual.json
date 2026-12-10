@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a905edaad3dab6cdb674",
+  "position": {
+    "x": 650,
+    "y": 700,
+    "width": 598,
+    "height": 68,
+    "z": 28000,
+    "tabOrder": 28000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources: eia.gov/opendata/documentation.php",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "EIA export definitions: eia.gov/dnav/pet/TblDefs/pet_move_expcp_tbldef2.asp",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

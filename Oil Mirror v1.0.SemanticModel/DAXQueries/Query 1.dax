@@ -1,0 +1,202 @@
+// Oil Mirror v1.0 release candidate: run after successful Refresh in Desktop DAX Query View.
+// Reads the loaded model only; report page selections do not apply. Creates no measures/tables.
+// REVIEW is an unresolved check, not permission to round away a difference.
+// National controls: EIA MCRIMUS1 / MCREXUS1, 2026-10-30 release, retrieved 2026-11-14.
+// Controls are source units (thousand barrels), with no rounding tolerance.
+EVALUATE
+UNION(
+    (VAR ActualValue = COUNTROWS('Fact Crude Imports') - COUNTROWS(SUMMARIZE('Fact Crude Imports', 'Fact Crude Imports'[Month], 'Fact Crude Imports'[Import Country Key], 'Fact Crude Imports'[PADD Key], 'Fact Crude Imports'[Crude Grade Key]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports duplicate grain", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', ISBLANK('Fact Crude Imports'[Import Volume MBBL]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports missing volumes", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', 'Fact Crude Imports'[Import Volume MBBL] < 0)), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports negative volumes", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', ISBLANK('Fact Crude Imports'[Month]) || ISBLANK(RELATED('Dim Date'[Month])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports unresolved Month", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', ISBLANK('Fact Crude Imports'[Foreign Geography Key]) || ISBLANK(RELATED('Dim Foreign Geography'[Foreign Geography Key])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports unresolved Foreign Geography Key", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', ISBLANK('Fact Crude Imports'[PADD Key]) || ISBLANK(RELATED('Dim PADD'[PADD Key])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports unresolved PADD Key", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Imports', ISBLANK('Fact Crude Imports'[Crude Grade Key]) || ISBLANK(RELATED('Dim Crude Grade'[Crude Grade Key])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Imports unresolved Crude Grade Key", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS(SUMMARIZE('Fact Crude Imports', 'Fact Crude Imports'[Month]))
+     VAR ExpectedValue = 126
+     RETURN ROW("Check", "Fact Crude Imports loaded months", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS('Fact Crude Exports') - COUNTROWS(SUMMARIZE('Fact Crude Exports', 'Fact Crude Exports'[Month], 'Fact Crude Exports'[Export PADD Code], 'Fact Crude Exports'[Export Country Code]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports duplicate grain", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Exports', ISBLANK('Fact Crude Exports'[Export Volume MBBL]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports missing volumes", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Exports', 'Fact Crude Exports'[Export Volume MBBL] < 0)), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports negative volumes", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Exports', ISBLANK('Fact Crude Exports'[Month]) || ISBLANK(RELATED('Dim Date'[Month])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports unresolved Month", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Exports', ISBLANK('Fact Crude Exports'[Foreign Geography Key]) || ISBLANK(RELATED('Dim Foreign Geography'[Foreign Geography Key])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports unresolved Foreign Geography Key", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Fact Crude Exports', ISBLANK('Fact Crude Exports'[PADD Key]) || ISBLANK(RELATED('Dim PADD'[PADD Key])))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Fact Crude Exports unresolved PADD Key", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS(SUMMARIZE('Fact Crude Exports', 'Fact Crude Exports'[Month]))
+     VAR ExpectedValue = 126
+     RETURN ROW("Check", "Fact Crude Exports loaded months", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS('Dim Date') - COUNTROWS(SUMMARIZE('Dim Date', 'Dim Date'[Month]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Date duplicate keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Dim Date', ISBLANK('Dim Date'[Month]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Date blank keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS('Dim Foreign Geography') - COUNTROWS(SUMMARIZE('Dim Foreign Geography', 'Dim Foreign Geography'[Foreign Geography Key]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Foreign Geography duplicate keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Dim Foreign Geography', ISBLANK('Dim Foreign Geography'[Foreign Geography Key]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Foreign Geography blank keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS('Dim PADD') - COUNTROWS(SUMMARIZE('Dim PADD', 'Dim PADD'[PADD Key]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim PADD duplicate keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Dim PADD', ISBLANK('Dim PADD'[PADD Key]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim PADD blank keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COUNTROWS('Dim Crude Grade') - COUNTROWS(SUMMARIZE('Dim Crude Grade', 'Dim Crude Grade'[Crude Grade Key]))
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Crude Grade duplicate keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = COALESCE(COUNTROWS(FILTER('Dim Crude Grade', ISBLANK('Dim Crude Grade'[Crude Grade Key]))), 0)
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "Dim Crude Grade blank keys", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2016-01")
+     VAR ExpectedValue = 236065
+     RETURN ROW("Check", "2016-01 import control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Export Volume MBBL], 'Dim Date'[Month] = "2016-01")
+     VAR ExpectedValue = 15176
+     RETURN ROW("Check", "2016-01 export control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2020-04")
+     VAR ExpectedValue = 165586
+     RETURN ROW("Check", "2020-04 import control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Export Volume MBBL], 'Dim Date'[Month] = "2020-04")
+     VAR ExpectedValue = 86479
+     RETURN ROW("Check", "2020-04 export control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2026-05")
+     VAR ExpectedValue = 184550
+     RETURN ROW("Check", "2026-05 import control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Export Volume MBBL], 'Dim Date'[Month] = "2026-05")
+     VAR ExpectedValue = 177579
+     RETURN ROW("Check", "2026-05 export control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2026-06")
+     VAR ExpectedValue = 181311
+     RETURN ROW("Check", "2026-06 import control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Total Export Volume MBBL], 'Dim Date'[Month] = "2026-06")
+     VAR ExpectedValue = 142049
+     RETURN ROW("Check", "2026-06 export control (MBBL)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Canada Import Share], 'Dim Date'[Month] = "2026-05")
+     VAR ExpectedValue = DIVIDE(120414, 184550)
+     RETURN ROW("Check", "May Canada share, all origins", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Canada Import Share], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] = "CAN")
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "May Canada-only share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Canada Import Share], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] = "MEX")
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "May Mexico-only Canada share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Canada Import Share], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] IN {"CAN", "MEX"})
+     VAR ExpectedValue = DIVIDE(CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] = "CAN"), CALCULATE([Total Import Volume MBBL], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] IN {"CAN", "MEX"}))
+     RETURN ROW("Check", "May Canada + Mexico Canada share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Top 5 Import Geography Share], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] IN {"CAN", "MEX"})
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "May Import Top 5, two origins", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Top 5 Import Geography Share], 'Dim Date'[Month] = "2026-05")
+     VAR ExpectedValue = CALCULATE(VAR ByCountry = SUMMARIZE('Fact Crude Imports', 'Dim Foreign Geography'[Foreign Geography Key], "V", [Total Import Volume MBBL])
+VAR Five = TOPN(5, FILTER(ByCountry, [V] > 0), [V], DESC, 'Dim Foreign Geography'[Foreign Geography Key], ASC)
+RETURN DIVIDE(SUMX(Five, [V]), [Total Import Volume MBBL]), 'Dim Date'[Month] = "2026-05")
+     RETURN ROW("Check", "May Import Top 5 versus fact aggregation", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Top 5 Export Geography Share], 'Dim Date'[Month] = "2026-05", 'Dim Foreign Geography'[Foreign Geography Key] IN {"CAN", "MEX"})
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "May Export Top 5, two origins", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([Top 5 Export Geography Share], 'Dim Date'[Month] = "2026-05")
+     VAR ExpectedValue = CALCULATE(VAR ByCountry = SUMMARIZE('Fact Crude Exports', 'Dim Foreign Geography'[Foreign Geography Key], "V", [Total Export Volume MBBL])
+VAR Five = TOPN(5, FILTER(ByCountry, [V] > 0), [V], DESC, 'Dim Foreign Geography'[Foreign Geography Key], ASC)
+RETURN DIVIDE(SUMX(Five, [V]), [Total Export Volume MBBL]), 'Dim Date'[Month] = "2026-05")
+     RETURN ROW("Check", "May Export Top 5 versus fact aggregation", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([PADD 3 Export Share], 'Dim Date'[Month] = "2026-05", 'Dim PADD'[PADD Key] = "PP_3")
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "May PADD 3-only export share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0.000001, "PASS", "REVIEW"))),
+    (VAR ActualValue = CALCULATE([PADD 3 Export Share], 'Dim Date'[Month] = "2026-05", 'Dim PADD'[PADD Key] = "PP_1")
+     VAR ExpectedValue = 0
+     RETURN ROW("Check", "May PADD 1-only Gulf share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([Exports (million barrels)], 'Dim Date'[Month] = "2026-05", 'Dim Crude Grade'[Crude Grade] = "Heavy Sour")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Grade suppression: Exports (million barrels)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([Net Imports (million barrels)], 'Dim Date'[Month] = "2026-05", 'Dim Crude Grade'[Crude Grade] = "Heavy Sour")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Grade suppression: Net Imports (million barrels)", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([PADD 3 Export Share], 'Dim Date'[Month] = "2026-05", 'Dim Crude Grade'[Crude Grade] = "Heavy Sour")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Grade suppression: PADD 3 Export Share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([Top 5 Export Geography Share], 'Dim Date'[Month] = "2026-05", 'Dim Crude Grade'[Crude Grade] = "Heavy Sour")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Grade suppression: Top 5 Export Geography Share", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([Imports (million barrels)], 'Dim Date'[Month] = "1900-01")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Empty imports preserve blank", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW"))),
+    (VAR ActualValue = IF(ISBLANK(CALCULATE([Canada Import Share], 'Dim Date'[Month] = "1900-01")), 1, 0)
+     VAR ExpectedValue = 1
+     RETURN ROW("Check", "Empty Canada denominator blank", "Actual", ActualValue, "Expected", ExpectedValue,
+        "Result", IF(NOT ISBLANK(ActualValue) && NOT ISBLANK(ExpectedValue) && ABS(ActualValue - ExpectedValue) <= 0, "PASS", "REVIEW")))
+)
+ORDER BY [Result] DESC, [Check] ASC
+

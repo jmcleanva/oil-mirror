@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ec75554d4500b6416cb8",
+  "position": {
+    "x": 32,
+    "y": 838,
+    "width": 1216,
+    "height": 44,
+    "z": 21000,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "PADD = a broad U.S. petroleum reporting district. Entry district does not identify the final refinery.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "EIA public data • Jan 2016–Jun 2026 window • Volumes: million barrels = source MBBL ÷ 1,000. Totals sum selected months.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

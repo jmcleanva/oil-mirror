@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3972de01d8df686acaa8",
+  "position": {
+    "x": 32,
+    "y": 146,
+    "width": 594,
+    "height": 104,
+    "z": 11000,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Where does foreign crude entering the U.S. come from, and where do U.S. crude exports go? This build covers monthly external crude trade from Jan 2016 through Jun 2026. It does not describe the entire domestic oil system.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "color": "#252423"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
