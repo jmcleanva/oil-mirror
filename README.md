@@ -1,10 +1,10 @@
-# Oil Mirror
+# Oil Mirror v1.0
 
 **Where does America's imported crude oil come from, and where do its exports go?**
 
 Oil Mirror is a Power BI analytical reference for exploring U.S. crude oil trade using public data from the U.S. Energy Information Administration (EIA). Version 1.0 covers monthly imports and exports from January 2016 through June 2026.
 
-> **Version 1.0 release candidate:** Report preview for discussion. Final refresh, model audit, source completeness, mapping validation and Power BI Desktop acceptance remain pending.
+> **Version 1.0 — released December 28, 2026 (Power BI Project edition).** The corrected model refreshed successfully in Desktop, and the recorded 47-check audit returned 43 passes and four documented EIA cross-source differences. [Release notes and acceptance evidence](docs/Release_v1.0.md).
 
 ## What Oil Mirror helps answer
 
@@ -50,7 +50,7 @@ Oil Mirror is a Power BI analytical reference for exploring U.S. crude oil trade
 
 ![Oil Mirror sources and notes](screenshots/oil-mirror-tab6-sources-notes.png)
 
-*Definitions, source coverage, calculations, limitations and validation status.*
+*Definitions, source coverage, calculations and limitations.*
 
 ## Data sources and model
 
@@ -72,7 +72,13 @@ The common start is January 2016, following the December 2015 change in U.S. cru
 
 ## Version and availability
 
-**Oil Mirror v1.0 — release candidate.** The screenshots document the report preview; a validated interactive PBIX release is not included in this preview package.
+**Oil Mirror v1.0 — Power BI Project (PBIP).** The complete editable report and semantic model are available in this repository, along with six report screenshots.
+
+- **View the report:** browse the screenshots above or the [screenshot folder](screenshots/).
+- **Explore interactively:** download or clone the complete repository, open [Oil Mirror v1.0.pbip](Oil%20Mirror%20v1.0.pbip) in Power BI Desktop, and provide your own EIA Web API credential when refreshing. See [refresh instructions](docs/Source_And_Model.md#refresh-and-update).
+- **Technical documentation:** [release notes](docs/Release_v1.0.md), [validation log](docs/Validation_Log.md), and [source reconciliation](docs/Source_Reconciliation.md).
+
+A standalone PBIX is not included; that export is deferred. Full-window API completeness and end-to-end mapping preservation have not been independently established. The source limitations and four nonidentical national control comparisons are documented rather than treated as exact passes.
 
 ## Project
 
