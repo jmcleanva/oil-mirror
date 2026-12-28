@@ -1,4 +1,6 @@
-# Oil Mirror v1.0 release candidate 1
+# Oil Mirror v1.0 release candidate 1 (historical)
+
+> **Superseded December 28, 2026:** The project was designated v1.0 in PBIP format. See [final release notes](Release_v1.0.md) for the corrected Desktop audit, owner acceptance, remaining source limitations and deferred PBIX packaging. The checklist below is retained as the original candidate record, not the current release status.
 
 Prepared 2026-11-14. **Not yet accepted for release.** The existing entry point remains `Oil Mirror v0.4.pbip` for compatibility; the filename is not a claim that release validation has passed.
 
