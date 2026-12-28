@@ -84,6 +84,6 @@ A standalone PBIX is not included; that export is deferred. Full-window API comp
 
 Oil Mirror is part of the broader **Mirror Projects** effort, alongside [Risk Mirror](https://github.com/jmcleanva/risk-mirror) and [Freight Mirror](https://github.com/jmcleanva/freight-mirror).
 
-*Reflect the system — not the spreadsheet.*
+*Making sense of complex public data.*
 
 This is an independent personal project using public data. The views and analysis are my own and do not represent my employer.
